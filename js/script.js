@@ -522,3 +522,86 @@
 
   updateAssessment();
 })();
+
+
+(function () {
+  "use strict";
+
+  const forms = Array.from(document.querySelectorAll(".newsletter-form"));
+
+  forms.forEach(function (form) {
+    const status = form.querySelector(".newsletter-status");
+    const button = form.querySelector('button[type="submit"]');
+
+    function setStatus(message, isError) {
+      status.textContent = message || "";
+      status.classList.toggle("is-error", !!isError);
+      status.classList.toggle("is-success", !!message && !isError);
+    }
+
+    form.addEventListener("submit", function (event) {
+      if (typeof window.fetch !== "function" || !/^https?:$/.test(window.location.protocol)) {
+        return;
+      }
+
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = "Sending...";
+      setStatus("", false);
+
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      }).then(function (response) {
+        return response.json().catch(function () {
+          return { ok: false };
+        }).then(function (data) {
+          if (response.ok && data.ok) {
+            setStatus(data.message, false);
+            form.reset();
+            return;
+          }
+          setStatus(data.message || "We could not sign you up. Please try again later.", true);
+        });
+      }).catch(function () {
+        setStatus("Connection problem. Please check your internet connection and try again.", true);
+      }).finally(function () {
+        button.disabled = false;
+        button.textContent = originalText;
+      });
+    });
+  });
+
+  const page = document.getElementById("newsletter-page");
+  if (!page) {
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  let state = params.get("status") || "default";
+  const token = params.get("token");
+
+  if (state === "confirm") {
+    if (token) {
+      document.getElementById("newsletter-token").value = token;
+    } else {
+      state = "invalid";
+    }
+  }
+
+  const panels = Array.from(page.querySelectorAll("[data-newsletter-state]"));
+  const match = panels.some(function (panel) {
+    return panel.getAttribute("data-newsletter-state") === state;
+  });
+  panels.forEach(function (panel) {
+    const name = panel.getAttribute("data-newsletter-state");
+    panel.hidden = match ? name !== state : name !== "default";
+  });
+})();

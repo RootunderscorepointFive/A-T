@@ -1,0 +1,44 @@
+# Newsletter setup (Resend)
+
+Visitors subscribe from the signup form in the footer of every page. Signup uses double opt-in:
+
+1. The form posts to `/api/newsletter/subscribe` (`netlify/functions/newsletter-subscribe.mjs`). Nobody is added yet. The visitor gets a confirmation email with a signed link that expires in 7 days.
+2. The link opens `newsletter.html`, which has a **Confirm subscription** button. Only pressing it posts to `/api/newsletter/confirm` (`netlify/functions/newsletter-confirm.mjs`), which adds the address to the Resend newsletter segment. Email security scanners open links, so the link alone never subscribes anyone.
+
+Formspree still handles the contact form and the readiness assessment.
+
+## One-time setup
+
+### 1. Resend
+
+1. **Domains → Add domain:** `aandtgroup.co.za`. Add the DNS records Resend shows (SPF/MX on the `send` subdomain and DKIM) at your DNS provider, then press Verify. This does not touch the MX records for `info@aandtgroup.co.za`.
+2. If the domain has no DMARC record, add a TXT record named `_dmarc` with the value `v=DMARC1; p=none;`.
+3. **Audience → Segments → Create segment:** "Newsletter". Copy its ID.
+4. **API Keys → Create API key** with **Full access**. The function sends email and creates contacts, and a sending-only key cannot manage contacts. Copy it once and store it only in Netlify.
+5. **Import your existing list:** Audience → Contacts → Import CSV, and add the contacts to the "Newsletter" segment. Only import people who agreed to receive the newsletter.
+
+### 2. Netlify environment variables
+
+In **Site configuration → Environment variables**, add:
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | The API key from step 1.4 |
+| `RESEND_SEGMENT_ID` | The segment ID from step 1.3 |
+| `NEWSLETTER_FROM` | `A&T Business Services <news@aandtgroup.co.za>` |
+| `NEWSLETTER_SECRET` | A random string of at least 32 characters, e.g. from `openssl rand -hex 32`. Changing it invalidates unconfirmed links. |
+| `NEWSLETTER_REPLY_TO` | Optional. Defaults to `info@aandtgroup.co.za`. |
+
+Redeploy after adding them. Netlify supplies the site URL (`URL`) itself.
+
+## Sending a newsletter
+
+In Resend, go to **Broadcasts → Create broadcast**, choose the "Newsletter" segment and send from `news@aandtgroup.co.za`. Every broadcast must include an unsubscribe link. Use Resend's `{{{RESEND_UNSUBSCRIBE_URL}}}` placeholder in the footer together with the A&T postal address. Send a test to yourself before sending to the segment.
+
+## Testing on a deploy preview
+
+1. Subscribe with your own address from the footer and check that you see "Almost done…".
+2. Open the confirmation email, follow the link and press **Confirm subscription**. You should land on "You are subscribed".
+3. Check that the contact appears in the "Newsletter" segment in Resend.
+4. Send a test broadcast to yourself and check that unsubscribe works.
+5. If anything fails, the function logs in Netlify (**Logs → Functions**) show the Resend error.

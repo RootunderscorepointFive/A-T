@@ -33,7 +33,7 @@
 <main class="section-wrap legal-main">
     <article class="legal-content">
         <h1>Privacy Policy</h1>
-        <span class="last-updated">Last updated: 12 September 2026</span>
+        <span class="last-updated">Last updated: 8 December 2026</span>
 
         <h2>1. Who We Are</h2>
         <p>A&amp;T Business Services (Pty) Ltd ("A&amp;T", "we", "us" or "our") is responsible for the personal information described in this policy. We process personal information in accordance with the Protection of Personal Information Act, 2013 ("POPIA") and other applicable South African law.</p>
@@ -44,6 +44,7 @@
             <li>Your name, email address, telephone number and company details</li>
             <li>Information included in an enquiry, finance-review request or other communication</li>
             <li>Accounting-readiness answers, results and priority areas that you choose to send to us</li>
+            <li>Your email address and the date of your confirmation if you subscribe to our newsletter</li>
             <li>Basic technical and security information generated when the website is accessed, such as browser, device, IP-address and server-log information, where this is collected by our service providers</li>
         </ul>
         <p>Please do not submit confidential accounting records, identity documents or special personal information through the general website forms unless we specifically ask for them through an appropriate channel.</p>
@@ -56,35 +57,40 @@
         <p>Information submitted through our website is generally voluntary. Fields marked as required are needed for us to receive and respond to the request. If you do not provide them, we may be unable to contact you or review the submission.</p>
         <p>Submitting an enquiry or assessment does not create a professional engagement. Services begin only once the parties have agreed the applicable engagement terms.</p>
 
-        <h2>5. Sharing and Service Providers</h2>
-        <p>We do not sell personal information. We may share it with contracted operators and service providers that support website hosting, form delivery, communications, security and business administration. We may also disclose information to professional advisers, regulators, public authorities or other parties where required or permitted by law.</p>
+        <h2 id="newsletter">5. Newsletter</h2>
+        <p>If you subscribe to our newsletter, we use your email address to send you occasional updates and insights from A&amp;T. We only add you after you confirm your subscription through the link we email to you. Your consent is the basis for this processing.</p>
+        <p>Newsletter subscriptions and emails are managed by our email service provider, Resend, which processes your email address on our behalf and records delivery information, such as whether a message was delivered or bounced. Resend may process this information outside South Africa, as described in section 7.</p>
+        <p>You can unsubscribe at any time using the link included in every newsletter, or by emailing <a href="mailto:info@aandtgroup.co.za">info@aandtgroup.co.za</a>. We keep your email address on our list until you unsubscribe, after which we keep only the record needed to make sure we do not email you again.</p>
+
+        <h2>6. Sharing and Service Providers</h2>
+        <p>We do not sell personal information. We may share it with contracted operators and service providers that support website hosting, form delivery, email and newsletter delivery, communications, security and business administration. We may also disclose information to professional advisers, regulators, public authorities or other parties where required or permitted by law.</p>
         <p>We require operators acting for us to process personal information only for authorised purposes and to apply appropriate confidentiality and security safeguards.</p>
 
-        <h2>6. Processing Outside South Africa</h2>
+        <h2>7. Processing Outside South Africa</h2>
         <p>Some service providers may process information outside South Africa. Where this occurs, we take reasonable steps to ensure that the transfer is permitted under POPIA and that appropriate protection applies.</p>
 
-        <h2>7. Retention</h2>
+        <h2>8. Retention</h2>
         <p>We retain personal information only for as long as reasonably necessary for the purpose for which it was collected, an active or anticipated engagement, record-keeping requirements, dispute resolution, or other legal obligations. Information that is no longer required is deleted, destroyed or de-identified where reasonably practicable.</p>
 
-        <h2>8. Security</h2>
+        <h2>9. Security</h2>
         <p>We use reasonable technical and organisational safeguards appropriate to the information we process. Access is limited to authorised persons and service providers who require it for legitimate purposes. No internet transmission or storage method is completely secure, but we review our safeguards and respond to suspected compromises in accordance with applicable law.</p>
         <p>If a security compromise affecting your personal information requires notification under POPIA, we will notify the Information Regulator and affected individuals as soon as reasonably possible, subject to lawful restrictions.</p>
 
-        <h2>9. Your Rights</h2>
+        <h2>10. Your Rights</h2>
         <p>Subject to POPIA and other applicable law, you may ask whether we hold personal information about you, request access to it, ask us to correct or delete inaccurate or unlawfully retained information, object to certain processing, or withdraw consent where consent is relied upon.</p>
         <p>You may also lodge a complaint with the Information Regulator. Information about complaints is available at <a href="https://inforegulator.org.za/complaints/" target="_blank" rel="noopener noreferrer">inforegulator.org.za</a>.</p>
 
-        <h2>10. Cookies and Browser Storage</h2>
+        <h2>11. Cookies and Browser Storage</h2>
         <p>This website does not currently use analytics or marketing cookies, and our website code does not store assessment answers in your browser. External website resources and service providers may receive basic technical information needed to deliver their services and protect against misuse.</p>
         <p>If we introduce non-essential analytics, advertising or similar technologies, we will update this policy and provide any notice or choice required by law.</p>
 
-        <h2>11. External Links</h2>
+        <h2>12. External Links</h2>
         <p>The website may link to external websites. Their privacy practices are governed by their own policies, and we encourage you to review them before submitting personal information.</p>
 
-        <h2>12. Changes to This Policy</h2>
+        <h2>13. Changes to This Policy</h2>
         <p>We may update this policy when our practices, services or legal obligations change. The revised version will be published on this page with an updated date.</p>
 
-        <h2>13. Contact and Information Officer</h2>
+        <h2>14. Contact and Information Officer</h2>
         <p>Privacy requests and questions may be directed to:</p>
         <p>
             <strong>The Information Officer<br>A&amp;T Business Services (Pty) Ltd</strong><br>
@@ -98,6 +104,25 @@
 
 <footer>
     <div class="section-wrap">
+        <div class="newsletter-signup">
+            <div class="newsletter-copy">
+                <h4>Newsletter</h4>
+                <p>Occasional updates and practical insights from A&amp;T. Unsubscribe at any time.</p>
+            </div>
+            <form class="newsletter-form" action="/api/newsletter/subscribe" method="POST">
+                <div class="newsletter-row">
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input id="newsletter-email" name="email" type="email" class="fc" placeholder="you@company.co.za" required maxlength="254" autocomplete="email">
+                    <button type="submit" class="btn-teal newsletter-btn">Subscribe</button>
+                </div>
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="newsletter-consent">
+                    <input type="checkbox" name="consent" value="yes" required>
+                    <span>I agree to receive the A&amp;T newsletter and know I can unsubscribe at any time. See our <a href="privacy-policy.html#newsletter" class="footer-inline-link">Privacy Policy</a>.</span>
+                </label>
+                <p class="newsletter-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
         <div class="footer-bottom">
             <p>&copy; 2026 A&amp;T Business Services (Pty) Ltd. All rights reserved. | <a href="privacy-policy.html" class="footer-inline-link">Privacy Policy</a> | <a href="terms-of-use.html" class="footer-inline-link">Website Terms</a></p>
             <p><a href="index.html" class="back-home-link">Back to Home</a></p>
