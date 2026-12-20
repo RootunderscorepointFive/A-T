@@ -2380,6 +2380,119 @@ footer .section-wrap > .newsletter-signup:first-child {
   letter-spacing: -0.045em;
 }
 
+.insight-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid rgba(13, 31, 34, 0.08);
+  border-top: 3px solid var(--teal);
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.insight-card:hover {
+  box-shadow: 0 10px 30px rgba(11, 31, 34, 0.08);
+}
+
+.insight-date {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.insight-card h2 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.insight-card p {
+  color: var(--body-text);
+  line-height: 1.7;
+  font-size: 0.92rem;
+  flex: 1;
+}
+
+.insight-read {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.insight-empty {
+  grid-column: 1 / -1;
+  max-width: 640px;
+  padding: 3rem 0;
+}
+
+.insight-empty h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.insight-empty p {
+  color: var(--body-text);
+  line-height: 1.8;
+  margin-bottom: 1.75rem;
+}
+
+.insight-article {
+  max-width: 760px;
+}
+
+.insight-meta {
+  color: var(--body-text);
+  font-size: 0.82rem;
+  margin-bottom: 3rem;
+}
+
+.insight-section {
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(13, 31, 34, 0.12);
+}
+
+.insight-section .number {
+  color: var(--teal);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.insight-section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0.8rem 0 1rem;
+}
+
+.insight-section p {
+  color: var(--body-text);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.insight-back a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
 .review-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.75fr) minmax(420px, 1.25fr);
