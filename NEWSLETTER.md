@@ -34,6 +34,8 @@ Redeploy after adding them.
 
 ## Sending a newsletter
 
+Every A&T email uses the approved design in `emails/newsletter-template.html`. Build each issue from a copy of it, editing only the parts marked EDIT. The subscription confirmation email (`netlify/lib/newsletter.mjs`) uses the same header and footer.
+
 In Resend, go to **Broadcasts → Create broadcast**, choose the "A&T Newsletter" segment and send from `news@aandtgroup.co.za`. Every broadcast must include an unsubscribe link. Use Resend's `{{{RESEND_UNSUBSCRIBE_URL}}}` placeholder in the footer together with the A&T postal address. Send a test to yourself before sending to the segment.
 
 ## Testing on a deploy preview

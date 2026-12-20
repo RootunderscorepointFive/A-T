@@ -60,7 +60,7 @@ export default async (req) => {
   // so email security scanners that open links cannot subscribe anyone.
   const confirmUrl = config.siteUrl + "/newsletter.html?status=confirm&token=" +
     encodeURIComponent(createToken(email, config.secret));
-  const message = confirmationEmail(confirmUrl);
+  const message = confirmationEmail(confirmUrl, config.siteUrl);
 
   const sent = await resend(config, "POST", "/emails", {
     from: config.from,
