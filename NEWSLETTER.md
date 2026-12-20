@@ -13,9 +13,9 @@ Formspree still handles the contact form and the readiness assessment.
 
 1. **Domains → Add domain:** `aandtgroup.co.za`. Add the DNS records Resend shows (SPF/MX on the `send` subdomain and DKIM) at your DNS provider, then press Verify. This does not touch the MX records for `info@aandtgroup.co.za`.
 2. If the domain has no DMARC record, add a TXT record named `_dmarc` with the value `v=DMARC1; p=none;`.
-3. **Audience → Segments → Create segment:** "Newsletter". Copy its ID.
+3. **Audience → Segments → Create segment:** "A&T Newsletter". Copy its ID.
 4. **API Keys → Create API key** with **Full access**. The function sends email and creates contacts, and a sending-only key cannot manage contacts. Copy it once and store it only in Netlify.
-5. **Import your existing list:** Audience → Contacts → Import CSV, and add the contacts to the "Newsletter" segment. Only import people who agreed to receive the newsletter.
+5. **Import your existing list:** Audience → Contacts → Import CSV, and add the contacts to the "A&T Newsletter" segment. Only import people who agreed to receive the newsletter.
 
 ### 2. Netlify environment variables
 
@@ -33,12 +33,12 @@ Redeploy after adding them. Netlify supplies the site URL (`URL`) itself.
 
 ## Sending a newsletter
 
-In Resend, go to **Broadcasts → Create broadcast**, choose the "Newsletter" segment and send from `news@aandtgroup.co.za`. Every broadcast must include an unsubscribe link. Use Resend's `{{{RESEND_UNSUBSCRIBE_URL}}}` placeholder in the footer together with the A&T postal address. Send a test to yourself before sending to the segment.
+In Resend, go to **Broadcasts → Create broadcast**, choose the "A&T Newsletter" segment and send from `news@aandtgroup.co.za`. Every broadcast must include an unsubscribe link. Use Resend's `{{{RESEND_UNSUBSCRIBE_URL}}}` placeholder in the footer together with the A&T postal address. Send a test to yourself before sending to the segment.
 
 ## Testing on a deploy preview
 
 1. Subscribe with your own address from the footer and check that you see "Almost done…".
 2. Open the confirmation email, follow the link and press **Confirm subscription**. You should land on "You are subscribed".
-3. Check that the contact appears in the "Newsletter" segment in Resend.
+3. Check that the contact appears in the "A&T Newsletter" segment in Resend.
 4. Send a test broadcast to yourself and check that unsubscribe works.
 5. If anything fails, the function logs in Netlify (**Logs → Functions**) show the Resend error.
