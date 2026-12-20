@@ -532,6 +532,13 @@
   forms.forEach(function (form) {
     const status = form.querySelector(".newsletter-status");
     const button = form.querySelector('button[type="submit"]');
+    const emailInput = form.querySelector('input[name="email"]');
+    const consentInput = form.querySelector('input[name="consent"]');
+    const consentLabel = consentInput.closest(".newsletter-consent");
+
+    // Show our own inline messages instead of the browser's validation pop-ups.
+    // Without JavaScript the browser's validation still applies.
+    form.noValidate = true;
 
     function setStatus(message, isError) {
       status.textContent = message || "";
@@ -539,14 +546,48 @@
       status.classList.toggle("is-success", !!message && !isError);
     }
 
+    function clearErrors() {
+      emailInput.classList.remove("err");
+      emailInput.removeAttribute("aria-invalid");
+      consentLabel.classList.remove("err");
+      consentInput.removeAttribute("aria-invalid");
+    }
+
+    function validate() {
+      clearErrors();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+        emailInput.classList.add("err");
+        emailInput.setAttribute("aria-invalid", "true");
+        setStatus("Please enter a valid email address.", true);
+        emailInput.focus();
+        return false;
+      }
+      if (!consentInput.checked) {
+        consentLabel.classList.add("err");
+        consentInput.setAttribute("aria-invalid", "true");
+        setStatus("Please tick the box to agree to receive the newsletter.", true);
+        consentInput.focus();
+        return false;
+      }
+      return true;
+    }
+
+    [emailInput, consentInput].forEach(function (input) {
+      input.addEventListener(input === consentInput ? "change" : "input", function () {
+        if (status.classList.contains("is-error")) {
+          clearErrors();
+          setStatus("", false);
+        }
+      });
+    });
+
     form.addEventListener("submit", function (event) {
       if (typeof window.fetch !== "function" || !/^https?:$/.test(window.location.protocol)) {
         return;
       }
 
       event.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      if (!validate()) {
         return;
       }
 
