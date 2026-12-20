@@ -2,6 +2,10 @@
   publish = "."
   command = ""
 
+[functions]
+  # Newsletter double opt-in (Resend). See NEWSLETTER.md for setup.
+  directory = "netlify/functions"
+
 [context.production]
   # Production context: all deploys from the main branch
   # will inherit these settings.

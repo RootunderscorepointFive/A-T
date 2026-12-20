@@ -595,6 +595,25 @@
                 </ul>
             </div>
         </div>
+        <div class="newsletter-signup">
+            <div class="newsletter-copy">
+                <h4>Newsletter</h4>
+                <p>Occasional updates and practical insights from A&amp;T. Unsubscribe at any time.</p>
+            </div>
+            <form class="newsletter-form" action="/api/newsletter/subscribe" method="POST">
+                <div class="newsletter-row">
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input id="newsletter-email" name="email" type="email" class="fc" placeholder="you@company.co.za" required maxlength="254" autocomplete="email">
+                    <button type="submit" class="btn-teal newsletter-btn">Subscribe</button>
+                </div>
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="newsletter-consent">
+                    <input type="checkbox" name="consent" value="yes" required>
+                    <span>I agree to receive the A&amp;T newsletter and know I can unsubscribe at any time. See our <a href="privacy-policy.html#newsletter" class="footer-inline-link">Privacy Policy</a>.</span>
+                </label>
+                <p class="newsletter-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
         <div class="footer-bottom">
             <p>&copy; 2026 A&T Business Services. All rights reserved. Registered in South Africa. | <a href="privacy-policy.html" class="footer-inline-link">Privacy Policy</a> | <a href="terms-of-use.html" class="footer-inline-link">Website Terms</a></p>
             <div class="social-links">

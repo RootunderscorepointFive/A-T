@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+    <title>Newsletter | A&amp;T Business Services</title>
+    <meta name="description" content="Manage your A&amp;T Business Services newsletter subscription.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body class="inner-page">
+
+<nav id="nav" class="inner-nav">
+    <a href="index.html" class="nav-logo" aria-label="A&amp;T Business Services home">
+        <img src="assets/at-logo.png" alt="A&amp;T Business Services" class="brand-lockup">
+    </a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="accounting-checklist.html">Assessment</a></li>
+        <li><a href="https://ledgrflow.co.za">LedgrFlow</a></li>
+    </ul>
+    <a href="finance-review.html" class="nav-cta">Book a Finance Review</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mob-menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu" aria-hidden="true"><a href="index.html">Home</a><a href="services.html">Services</a><a href="accounting-checklist.html">Assessment</a><a href="https://ledgrflow.co.za">LedgrFlow</a><a href="finance-review.html">Book a Finance Review</a></div>
+
+<main class="section-wrap legal-main">
+    <article class="legal-content newsletter-page" id="newsletter-page">
+        <section data-newsletter-state="default">
+            <h1>A&amp;T Newsletter</h1>
+            <p>Sign up using the form at the bottom of any page to receive occasional updates from A&amp;T Business Services.</p>
+        </section>
+
+        <section data-newsletter-state="check" hidden>
+            <h1>Check your inbox</h1>
+            <p>We have sent you an email. Click the link in it to confirm your subscription. The link expires in 7 days.</p>
+            <p>If it does not arrive within a few minutes, check your spam or junk folder.</p>
+        </section>
+
+        <section data-newsletter-state="confirm" hidden>
+            <h1>Confirm your subscription</h1>
+            <p>Press the button below to start receiving the A&amp;T newsletter. You can unsubscribe at any time using the link in every newsletter.</p>
+            <form class="newsletter-confirm-form" action="/api/newsletter/confirm" method="POST">
+                <input type="hidden" name="token" id="newsletter-token">
+                <button type="submit" class="btn-teal newsletter-btn">Confirm subscription</button>
+            </form>
+        </section>
+
+        <section data-newsletter-state="confirmed" hidden>
+            <h1>You are subscribed</h1>
+            <p>Thank you for confirming. You will receive the A&amp;T newsletter from now on. Every newsletter includes a link to unsubscribe.</p>
+        </section>
+
+        <section data-newsletter-state="invalid" hidden>
+            <h1>This link has expired</h1>
+            <p>Confirmation links are valid for 7 days. Please sign up again using the form at the bottom of this page and we will send you a new link.</p>
+        </section>
+
+        <section data-newsletter-state="error" hidden>
+            <h1>Something went wrong</h1>
+            <p>We could not complete your request. Please try again later, or email <a href="mailto:info@aandtgroup.co.za">info@aandtgroup.co.za</a> and we will add you manually.</p>
+        </section>
+
+        <p><a href="index.html" class="back-home-link">Back to Home</a></p>
+    </article>
+</main>
+
+<footer>
+    <div class="section-wrap">
+        <div class="newsletter-signup">
+            <div class="newsletter-copy">
+                <h4>Newsletter</h4>
+                <p>Occasional updates and practical insights from A&amp;T. Unsubscribe at any time.</p>
+            </div>
+            <form class="newsletter-form" action="/api/newsletter/subscribe" method="POST">
+                <div class="newsletter-row">
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input id="newsletter-email" name="email" type="email" class="fc" placeholder="you@company.co.za" required maxlength="254" autocomplete="email">
+                    <button type="submit" class="btn-teal newsletter-btn">Subscribe</button>
+                </div>
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="newsletter-consent">
+                    <input type="checkbox" name="consent" value="yes" required>
+                    <span>I agree to receive the A&amp;T newsletter and know I can unsubscribe at any time. See our <a href="privacy-policy.html#newsletter" class="footer-inline-link">Privacy Policy</a>.</span>
+                </label>
+                <p class="newsletter-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 A&amp;T Business Services (Pty) Ltd. All rights reserved. | <a href="privacy-policy.html" class="footer-inline-link">Privacy Policy</a> | <a href="terms-of-use.html" class="footer-inline-link">Website Terms</a></p>
+        </div>
+    </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
