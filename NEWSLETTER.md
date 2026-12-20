@@ -38,6 +38,15 @@ Every A&T email uses the approved design in `emails/newsletter-template.html`. B
 
 In Resend, go to **Broadcasts → Create broadcast**, choose the "A&T Newsletter" segment and send from `news@aandtgroup.co.za`. Every broadcast must keep the template footer: the A&T postal address and the Unsubscribe link to `newsletter.html?status=unsubscribe&email={{{EMAIL}}}`. That A&T page (`/api/newsletter/unsubscribe`) only removes the reader from the A&T Newsletter segment, so LedgrFlow emails from the same Resend account are not affected. Send a test to yourself before sending to the segment.
 
+## Publishing an issue on Insights
+
+Every newsletter is also published on the website at `/insights/`.
+
+1. Copy `insights/_template.html` to `insights/YYYY-MM-short-title.html` and fill in every part marked EDIT. Remove the `noindex` line.
+2. Add a card for the issue at the top of `insights/index.html` (copy the commented example card). Remove the "Our first issue is on the way" block when the first issue goes live.
+3. Add the page to `sitemap.xml`.
+4. In the newsletter email, point each story's "Read more" link at the Insights page.
+
 ## Testing on a deploy preview
 
 1. Subscribe with your own address from the footer and check that you see "Almost done…".

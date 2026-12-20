@@ -1964,23 +1964,33 @@ footer .section-wrap > .newsletter-signup:first-child {
   justify-content: center;
 }
 
-.lf-lockup {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
+.lf-name {
   color: #f5f2ec;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   margin-bottom: 2.25rem;
 }
 
-.lf-mark {
-  width: 48px;
-  height: 48px;
-  display: block;
-  border-radius: 10px;
-  object-fit: cover;
-  flex-shrink: 0;
+.btn-ledgrflow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #f5f2ec;
+  color: #0f6e56;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-ledgrflow:hover {
+  background: #ffffff;
+  color: #0b4f3e;
 }
 
 .ledgrflow-product-copy h3 {
@@ -2057,20 +2067,6 @@ footer .section-wrap > .newsletter-signup:first-child {
 
 .ledgrflow-screen:hover .ledgrflow-dashboard {
   transform: none;
-}
-
-.screen-caption {
-  position: static;
-  align-self: flex-end;
-  margin-top: 1.25rem;
-  background: var(--ink);
-  color: #f5f2ec;
-  padding: 0.8rem 1rem;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  box-shadow: none;
 }
 
 .process-section {
@@ -2246,7 +2242,7 @@ footer .section-wrap > .newsletter-signup:first-child {
 }
 
 .inner-main {
-  padding-top: 70px;
+  padding-top: 0;
 }
 
 .inner-hero {
@@ -2378,6 +2374,119 @@ footer .section-wrap > .newsletter-signup:first-child {
 .inner-cta h2 {
   font-size: clamp(2rem, 4vw, 3.7rem);
   letter-spacing: -0.045em;
+}
+
+.insight-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid rgba(13, 31, 34, 0.08);
+  border-top: 3px solid var(--teal);
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.insight-card:hover {
+  box-shadow: 0 10px 30px rgba(11, 31, 34, 0.08);
+}
+
+.insight-date {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.insight-card h2 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.insight-card p {
+  color: var(--body-text);
+  line-height: 1.7;
+  font-size: 0.92rem;
+  flex: 1;
+}
+
+.insight-read {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.insight-empty {
+  grid-column: 1 / -1;
+  max-width: 640px;
+  padding: 3rem 0;
+}
+
+.insight-empty h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.insight-empty p {
+  color: var(--body-text);
+  line-height: 1.8;
+  margin-bottom: 1.75rem;
+}
+
+.insight-article {
+  max-width: 760px;
+}
+
+.insight-meta {
+  color: var(--body-text);
+  font-size: 0.82rem;
+  margin-bottom: 3rem;
+}
+
+.insight-section {
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(13, 31, 34, 0.12);
+}
+
+.insight-section .number {
+  color: var(--teal);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.insight-section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0.8rem 0 1rem;
+}
+
+.insight-section p {
+  color: var(--body-text);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.insight-back a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
 }
 
 .review-layout {
@@ -2934,17 +3043,12 @@ footer .section-wrap > .newsletter-signup:first-child {
     max-height: none;
   }
 
-  .screen-caption {
-    align-self: stretch;
-    text-align: center;
-    margin-top: 1rem;
-  }
-
   .ledgrflow-actions {
     align-items: stretch;
   }
 
   .ledgrflow-actions .btn-teal,
+  .ledgrflow-actions .btn-ledgrflow,
   .ledgrflow-text-link {
     width: 100%;
     justify-content: center;
