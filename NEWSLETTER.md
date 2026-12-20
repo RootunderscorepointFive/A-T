@@ -28,8 +28,9 @@ In **Site configuration → Environment variables**, add:
 | `NEWSLETTER_FROM` | `A&T Business Services <news@aandtgroup.co.za>` |
 | `NEWSLETTER_SECRET` | A random string of at least 32 characters, e.g. from `openssl rand -hex 32`. Changing it invalidates unconfirmed links. |
 | `NEWSLETTER_REPLY_TO` | Optional. Defaults to `info@aandtgroup.co.za`. |
+| `SITE_URL` | Optional. Leave unset: production links use the primary domain and deploy previews link to themselves. |
 
-Redeploy after adding them. Netlify supplies the site URL (`URL`) itself.
+Redeploy after adding them.
 
 ## Sending a newsletter
 

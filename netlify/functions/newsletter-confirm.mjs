@@ -16,7 +16,7 @@ export default async (req) => {
 
   let config;
   try {
-    config = getConfig();
+    config = getConfig(req);
   } catch (error) {
     console.error(error.message);
     return redirect(req, "error");

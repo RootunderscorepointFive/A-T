@@ -50,7 +50,7 @@ export default async (req) => {
 
   let config;
   try {
-    config = getConfig();
+    config = getConfig(req);
   } catch (error) {
     console.error(error.message);
     return reply(500, false, "Newsletter signup is temporarily unavailable. Please try again later.", "error");

@@ -6,7 +6,9 @@
 //   NEWSLETTER_SECRET   Long random string used to sign confirmation links
 // Optional:
 //   NEWSLETTER_REPLY_TO Reply-to address (defaults to info@aandtgroup.co.za)
-//   SITE_URL            Overrides the site URL that Netlify provides in URL
+//   SITE_URL            Fixed site URL for confirmation links. By default production
+//                       uses Netlify's primary domain (URL) and deploy previews use
+//                       their own address, so previews can be tested end to end.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -14,14 +16,26 @@ const RESEND_API = "https://api.resend.com";
 const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function getConfig() {
+// Production links use the primary domain; previews and branch deploys link
+// back to the address the visitor is on, which has the matching code.
+function siteUrlFor(req) {
+  if (process.env.SITE_URL) {
+    return process.env.SITE_URL;
+  }
+  if (process.env.CONTEXT === "production" && process.env.URL) {
+    return process.env.URL;
+  }
+  return new URL(req.url).origin;
+}
+
+export function getConfig(req) {
   const config = {
     apiKey: process.env.RESEND_API_KEY,
     segmentId: process.env.RESEND_SEGMENT_ID,
     from: process.env.NEWSLETTER_FROM,
     secret: process.env.NEWSLETTER_SECRET,
     replyTo: process.env.NEWSLETTER_REPLY_TO || "info@aandtgroup.co.za",
-    siteUrl: (process.env.SITE_URL || process.env.URL || "").replace(/\/+$/, "")
+    siteUrl: siteUrlFor(req).replace(/\/+$/, "")
   };
 
   const missing = ["apiKey", "segmentId", "from", "secret", "siteUrl"].filter(function (key) {
