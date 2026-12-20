@@ -1964,23 +1964,33 @@ footer .section-wrap > .newsletter-signup:first-child {
   justify-content: center;
 }
 
-.lf-lockup {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
+.lf-name {
   color: #f5f2ec;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   margin-bottom: 2.25rem;
 }
 
-.lf-mark {
-  width: 48px;
-  height: 48px;
-  display: block;
-  border-radius: 10px;
-  object-fit: cover;
-  flex-shrink: 0;
+.btn-ledgrflow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #f5f2ec;
+  color: #0f6e56;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-ledgrflow:hover {
+  background: #ffffff;
+  color: #0b4f3e;
 }
 
 .ledgrflow-product-copy h3 {
@@ -2057,20 +2067,6 @@ footer .section-wrap > .newsletter-signup:first-child {
 
 .ledgrflow-screen:hover .ledgrflow-dashboard {
   transform: none;
-}
-
-.screen-caption {
-  position: static;
-  align-self: flex-end;
-  margin-top: 1.25rem;
-  background: var(--ink);
-  color: #f5f2ec;
-  padding: 0.8rem 1rem;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  box-shadow: none;
 }
 
 .process-section {
@@ -2246,7 +2242,7 @@ footer .section-wrap > .newsletter-signup:first-child {
 }
 
 .inner-main {
-  padding-top: 70px;
+  padding-top: 0;
 }
 
 .inner-hero {
@@ -3047,17 +3043,12 @@ footer .section-wrap > .newsletter-signup:first-child {
     max-height: none;
   }
 
-  .screen-caption {
-    align-self: stretch;
-    text-align: center;
-    margin-top: 1rem;
-  }
-
   .ledgrflow-actions {
     align-items: stretch;
   }
 
   .ledgrflow-actions .btn-teal,
+  .ledgrflow-actions .btn-ledgrflow,
   .ledgrflow-text-link {
     width: 100%;
     justify-content: center;
