@@ -58,6 +58,26 @@
             <p>Thank you for confirming. You will receive the A&amp;T newsletter from now on. Every newsletter includes a link to unsubscribe.</p>
         </section>
 
+        <section data-newsletter-state="unsubscribe" hidden>
+            <h1>Unsubscribe from the A&amp;T newsletter</h1>
+            <p>Press the button below and we will stop sending you the A&amp;T newsletter. Other emails from A&amp;T, such as LedgrFlow account and product emails, are not affected.</p>
+            <form class="newsletter-confirm-form newsletter-unsubscribe-form" action="/api/newsletter/unsubscribe" method="POST">
+                <label for="newsletter-unsubscribe-email" class="newsletter-field-label">Email address</label>
+                <input id="newsletter-unsubscribe-email" name="email" type="email" class="newsletter-page-input" required maxlength="254" autocomplete="email">
+                <button type="submit" class="btn-teal newsletter-btn">Unsubscribe</button>
+            </form>
+        </section>
+
+        <section data-newsletter-state="unsubscribed" hidden>
+            <h1>You have been unsubscribed</h1>
+            <p>You will no longer receive the A&amp;T newsletter. If this was a mistake, you can sign up again using the form at the bottom of this page.</p>
+        </section>
+
+        <section data-newsletter-state="unsubscribe-invalid" hidden>
+            <h1>Please check your email address</h1>
+            <p>We could not read that email address. Please use the Unsubscribe link in the newsletter again, or email <a href="mailto:info@aandtgroup.co.za">info@aandtgroup.co.za</a> and we will remove you.</p>
+        </section>
+
         <section data-newsletter-state="invalid" hidden>
             <h1>This link has expired</h1>
             <p>Confirmation links are valid for 7 days. Please sign up again using the form at the bottom of this page and we will send you a new link.</p>

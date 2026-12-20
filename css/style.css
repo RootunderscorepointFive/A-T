@@ -1669,6 +1669,43 @@ footer .section-wrap > .newsletter-signup:first-child {
   margin: 1.5rem 0;
 }
 
+.newsletter-unsubscribe-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-end;
+  max-width: 560px;
+}
+
+.newsletter-unsubscribe-form .newsletter-btn {
+  align-self: stretch;
+}
+
+.newsletter-field-label {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--body-text);
+}
+
+.newsletter-page-input {
+  flex: 1 1 240px;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--paper-mid);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.newsletter-page-input:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
 @media (max-width: 640px) {
   .newsletter-signup {
     grid-template-columns: 1fr;
