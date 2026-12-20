@@ -637,6 +637,12 @@
     }
   }
 
+  if (state === "unsubscribe") {
+    // A "+" in an address arrives as a space when the link is not URL-encoded.
+    const email = (params.get("email") || "").trim().replace(/ /g, "+");
+    document.getElementById("newsletter-unsubscribe-email").value = email;
+  }
+
   const panels = Array.from(page.querySelectorAll("[data-newsletter-state]"));
   const match = panels.some(function (panel) {
     return panel.getAttribute("data-newsletter-state") === state;

@@ -3,7 +3,9 @@
   A&T newsletter email template.
   Every newsletter is built from this file. Copy it, then edit only the parts
   marked EDIT. Repeat or remove the ARTICLE block as needed.
-  {{{RESEND_UNSUBSCRIBE_URL}}} is filled in by Resend and must stay in the footer.
+  The footer Unsubscribe link opens the A&T unsubscribe page on the website,
+  which only removes the reader from the A&T newsletter. {{{EMAIL}}} is filled
+  in by Resend with the reader's address and must stay in that link.
 -->
 <html lang="en">
 <head>
@@ -132,7 +134,7 @@
               </p>
               <p style="margin-top:0;margin-bottom:0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#7f8c8f;">
                 You are receiving this because you subscribed to the A&amp;T newsletter at aandtgroup.co.za.
-                <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#44c0c5;text-decoration:underline;">Unsubscribe</a> &middot;
+                <a href="https://aandtgroup.co.za/newsletter.html?status=unsubscribe&amp;email={{{EMAIL}}}" style="color:#44c0c5;text-decoration:underline;">Unsubscribe</a> &middot;
                 <a href="https://aandtgroup.co.za/privacy-policy.html#newsletter" style="color:#44c0c5;text-decoration:underline;">Privacy Policy</a>
               </p>
             </td>
