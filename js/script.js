@@ -363,6 +363,18 @@
     document.getElementById("assessment-reporting-field"),
     document.getElementById("assessment-systems-field")
   ];
+  const lfAreas = Array.from(document.querySelectorAll(".lf-area"));
+  const lfIntro = document.getElementById("lf-next-intro");
+  const lfIntroDefault = lfIntro ? lfIntro.textContent : "";
+
+  function joinAreas(list) {
+    const lower = list.map(function (area) { return area.toLowerCase(); });
+    if (lower.length === 1) {
+      return lower[0];
+    }
+    return lower.slice(0, -1).join(", ") + " and " + lower[lower.length - 1];
+  }
+
   const shortLabels = [
     "Transactions recorded monthly",
     "Bank and credit accounts reconciled",
@@ -454,6 +466,21 @@
       priorityList.appendChild(item);
     });
     priorityWrap.hidden = checked === 0 || priorities.length === 0;
+
+    lfAreas.forEach(function (card) {
+      card.classList.toggle("is-priority", checked > 0 && priorities.indexOf(card.getAttribute("data-area")) !== -1);
+    });
+    if (lfIntro) {
+      if (checked === 0) {
+        lfIntro.textContent = lfIntroDefault;
+      } else if (priorities.length === 0) {
+        lfIntro.textContent = "Your foundation is in good shape. LedgrFlow keeps it that way, with your books, VAT and reports in one place.";
+      } else {
+        lfIntro.textContent = "Your result points to " + joinAreas(priorities) +
+          ". LedgrFlow, the accounting software A&T built for South African businesses, covers " +
+          (priorities.length === 1 ? "it" : "each of them") + ".";
+      }
+    }
 
     if (resultField) {
       const level = checked === 0 ? "Not started" : result.label;
