@@ -820,3 +820,10 @@ table.inv-lines td:nth-child(n + 2) {
     margin: 18mm;
   }
 }
+
+/* The small LedgrFlow line at the foot of every invoice */
+.inv-footer {
+  margin-top: 28px;
+  font-size: 10px;
+  color: #b5b5b0;
+}

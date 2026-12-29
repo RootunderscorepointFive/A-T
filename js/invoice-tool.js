@@ -19,6 +19,10 @@
 
   const g = (id) => document.getElementById(id);
 
+  // The small line at the foot of every invoice made here.
+  const FOOTER_TEXT = "Created free with LedgrFlow \u00b7 ledgrflow.co.za";
+  const FOOTER_URL = "https://ledgrflow.co.za";
+
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   const FIELD_IDS = ["co-name", "co-reg", "co-vatreg", "co-vat", "co-addr", "co-email", "co-phone", "doc-title", "stamp", "inv-num", "inv-date", "inv-due", "cl-name", "cl-addr", "cl-vat", "cl-email", "price-mode", "vat-pct", "disc-val", "disc-type", "amt-paid", "bank-name", "bank-branch", "bank-acct-name", "bank-acct-num", "bank-ref", "inv-notes"];
@@ -207,6 +211,7 @@
       html += `<div class="inv-bank"><strong>Payment details</strong><br>Bank: ${esc(trimmed("bank-name"))} &nbsp;|&nbsp; Branch code: ${esc(trimmed("bank-branch"))}<br>Account name: ${esc(trimmed("bank-acct-name"))} &nbsp;|&nbsp; Account number: ${esc(trimmed("bank-acct-num"))}<br>Reference: <strong>${esc(trimmed("bank-ref"))}</strong></div>`;
     }
     if (trimmed("inv-notes")) html += `<div class="inv-notes">${multiline(trimmed("inv-notes"))}</div>`;
+    html += `<div class="inv-footer">${esc(FOOTER_TEXT)}</div>`;
 
     const preview = g("invoice-preview");
     preview.style.setProperty("--inv-accent", accent);
@@ -696,14 +701,13 @@
       pdf.text(noteLines, ML, y);
     }
 
-    // Page numbers
+    // Footer on every page: one quiet LedgrFlow line, linked, plus page numbers
     const pages = pdf.getNumberOfPages();
-    if (pages > 1) {
-      for (let i = 1; i <= pages; i++) {
-        pdf.setPage(i);
-        pdf.setFont("helvetica", "normal"); pdf.setFontSize(7); pdf.setTextColor(...LIGHT);
-        pdf.text(`Page ${i} of ${pages}`, PW / 2, PH - 8, { align: "center" });
-      }
+    for (let i = 1; i <= pages; i++) {
+      pdf.setPage(i);
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(6.5); pdf.setTextColor(...LIGHT);
+      pdf.textWithLink(FOOTER_TEXT, ML, PH - 8, { url: FOOTER_URL });
+      if (pages > 1) pdf.text(`Page ${i} of ${pages}`, RX, PH - 8, { align: "right" });
     }
     return pdf;
   }
