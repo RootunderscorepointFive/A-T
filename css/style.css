@@ -2736,6 +2736,7 @@ footer .section-wrap > .newsletter-signup:first-child {
 .score-primary-action,
 .score-secondary-action {
   display: inline-flex;
+  text-decoration: none;
   justify-content: center;
   align-items: center;
   min-height: 42px;
@@ -2763,6 +2764,28 @@ footer .section-wrap > .newsletter-signup:first-child {
 .score-primary-action:focus-visible {
   background: var(--teal-light);
   border-color: var(--teal-light);
+}
+
+/* "None of these yet": a result for a business that can't tick anything. */
+.assessment-none {
+  justify-self: start;
+  align-self: start;
+  border: 1px solid rgba(13, 31, 34, 0.3);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 42px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+.assessment-none:hover,
+.assessment-none:focus-visible,
+.assessment-none[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: rgba(0, 151, 167, 0.08);
 }
 
 .score-secondary-action:hover,
@@ -3227,22 +3250,20 @@ footer .section-wrap > .newsletter-signup:first-child {
 
 .lf-plans {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: 1fr 1fr;
   background: #0f6e56;
   color: #f5f2ec;
   border-radius: 6px;
   overflow: hidden;
 }
 
-.lf-plan,
-.lf-ayo {
+.lf-plan {
   padding: clamp(1.75rem, 3vw, 2.5rem);
   display: flex;
   flex-direction: column;
 }
 
-.lf-plan + .lf-plan,
-.lf-ayo {
+.lf-plan + .lf-plan {
   border-left: 1px solid rgba(245, 242, 236, 0.18);
 }
 
@@ -3304,94 +3325,6 @@ footer .section-wrap > .newsletter-signup:first-child {
   align-self: flex-start;
 }
 
-.lf-ayo {
-  background: #0b5a46;
-}
-
-.lf-ayo-top {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1rem;
-}
-
-.lf-ayo-badge {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: #f5f2ec;
-  color: #0f6e56;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: -0.03em;
-  flex-shrink: 0;
-}
-
-.lf-ayo-name {
-  font-weight: 700;
-  font-size: 1.15rem;
-}
-
-.lf-ayo-sub {
-  font-size: 0.78rem;
-  color: rgba(245, 242, 236, 0.75);
-}
-
-.lf-ayo > p {
-  font-size: 0.88rem;
-  line-height: 1.65;
-  color: rgba(245, 242, 236, 0.85);
-}
-
-.lf-ayo-chat {
-  position: relative;
-  display: grid;
-  gap: 0.6rem;
-  margin: 1.25rem 0;
-  padding: 1rem;
-  background: rgba(0, 0, 0, 0.16);
-  border-radius: 6px;
-}
-
-.lf-ayo-q,
-.lf-ayo-a {
-  font-size: 0.84rem;
-  line-height: 1.5;
-  padding: 0.65rem 0.85rem;
-  border-radius: 10px;
-  max-width: 88%;
-}
-
-.lf-ayo-q {
-  justify-self: end;
-  background: #f5f2ec;
-  color: var(--ink);
-}
-
-.lf-ayo-a {
-  background: rgba(245, 242, 236, 0.12);
-}
-
-.lf-ayo-eg {
-  position: absolute;
-  top: -0.6rem;
-  left: 1rem;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  background: #0b5a46;
-  color: rgba(245, 242, 236, 0.7);
-  padding: 0 0.4rem;
-}
-
-.lf-ayo .lf-ayo-small {
-  font-size: 0.78rem;
-  color: rgba(245, 242, 236, 0.7);
-}
-
 .lf-plans-foot {
   color: var(--body-text);
   font-size: 0.82rem;
@@ -3417,16 +3350,6 @@ footer .section-wrap > .newsletter-signup:first-child {
 @media (max-width: 1024px) {
   .lf-area-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .lf-plans {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .lf-ayo {
-    grid-column: 1 / -1;
-    border-left: 0;
-    border-top: 1px solid rgba(245, 242, 236, 0.18);
   }
 }
 
@@ -3516,7 +3439,7 @@ footer .section-wrap > .newsletter-signup:first-child {
 }
 
 .pkg-popular .pkg-price span,
-.pkg-popular p {
+.pkg-card.pkg-popular p {
   color: var(--white-80);
 }
 

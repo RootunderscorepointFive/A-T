@@ -36,7 +36,8 @@
 <ul id="priority-list"></ul>
 </div>
 <div class="assessment-result-actions">
-<a href="#ledgrflow-next" class="score-primary-action">Fix these gaps in LedgrFlow</a>
+<a href="#ledgrflow-next" class="score-primary-action" id="next-ledgrflow">Fix these gaps in LedgrFlow</a>
+<a href="#at-packages" class="score-secondary-action" id="next-at">Let A&amp;T do it for you</a>
 <a href="#send-results" class="score-secondary-action">Send result to A&amp;T</a>
 <button type="button" class="score-secondary-action" id="assessment-print">Print or save PDF</button>
 </div>
@@ -67,6 +68,7 @@
 <label class="check-item"><input type="checkbox"><span class="check-box" aria-hidden="true"></span><span>Accounting responsibilities are clearly assigned.</span></label>
 <label class="check-item"><input type="checkbox"><span class="check-box" aria-hidden="true"></span><span>Data can be exported and backed up when needed.</span></label>
 </fieldset>
+<button type="button" class="assessment-none" id="assessment-none" aria-pressed="false">None of these are true yet</button>
 </div>
 </div>
 <div class="section-wrap assessment-ledgrflow" id="ledgrflow-next">
@@ -86,25 +88,15 @@
 <div class="lf-plan-name">Free</div>
 <div class="lf-plan-price"><strong>R0</strong><span>/ month</span></div>
 <p class="lf-plan-note">Free forever, for your first company.</p>
-<ul><li>One free company</li><li>Invoices, bills and banking</li><li>10 invoices and 50 bank transactions a month, 1 user</li><li>Core financial and VAT reports</li><li>No card required</li></ul>
+<ul><li>One company, one user</li><li>10 invoices and 10 quotes a month</li><li>50 bank lines a month</li><li>Bills, VAT returns and financial statements</li><li>No card required</li></ul>
 <a href="https://app.ledgrflow.co.za/signup" class="btn-ledgrflow lf-plan-btn">Start free</a>
 </div>
 <div class="lf-plan lf-plan-pro">
 <div class="lf-plan-name">Pro</div>
 <div class="lf-plan-price"><strong>R199</strong><span>/ month</span></div>
 <p class="lf-plan-note">or R1&nbsp;990 / year, per company.</p>
-<ul><li>Everything in Free</li><li>Unlimited invoices and bank imports</li><li>Multiple users and roles</li><li>Full reporting and exports</li><li>Tax computations</li><li>Priority support</li><li>Ayo, built into LedgrFlow</li></ul>
+<ul><li>Everything in Free, with no monthly limits</li><li>As many users as you need, each with a role</li><li>Company income tax and stock</li><li>Slips and invoices kept with their entries</li><li>Health check on your books</li></ul>
 <a href="https://app.ledgrflow.co.za/signup" class="btn-ledgrflow lf-plan-btn">Go Pro</a>
-</div>
-<div class="lf-ayo">
-<div class="lf-ayo-top"><span class="lf-ayo-badge" aria-hidden="true">A</span><div><div class="lf-ayo-name">Ayo, inside LedgrFlow</div><div class="lf-ayo-sub">Part of Pro &middot; switched on company by company</div></div></div>
-<p>Ask Ayo about your books from any screen in LedgrFlow, in your own words. Answers come from your company&rsquo;s own figures, with the source named.</p>
-<div class="lf-ayo-chat" aria-label="Example question to Ayo in LedgrFlow">
-<div class="lf-ayo-q">Which customers are more than 60 days late?</div>
-<div class="lf-ayo-a">Two customers, on three invoices. I&rsquo;ve drafted a reminder for each one, ready for you to check and send.</div>
-<div class="lf-ayo-eg">Example</div>
-</div>
-<p class="lf-ayo-small">Ayo can also draft work, like a reminder, a journal or a bank line&rsquo;s category, for you to check and save. It never changes your books or sends anything by itself.</p>
 </div>
 </div>
 <p class="lf-plans-foot">Your first company is free. Each company after that is on Pro, billed separately, with no account-level fee. Move a company to Pro from Settings whenever you&rsquo;re ready.</p>
@@ -113,7 +105,7 @@
 <div class="assessment-ledgrflow-head">
 <div class="tag">Rather have A&amp;T do it?</div>
 <h2 class="h2-light">Financial support that grows with your business.</h2>
-<p>Choose the level of support that fits your business. Monthly bookkeeping as standard, with your books on LedgrFlow in every package. SARS submissions available as an add-on.</p>
+<p>Choose the level of support that fits your business. Monthly bookkeeping as standard, with your books on LedgrFlow in every package. VAT returns and payroll are included from Professional, and other SARS submissions are available as an add-on.</p>
 </div>
 <div class="pkg-grid">
 <div class="pkg-card">
@@ -121,14 +113,14 @@
 <div class="pkg-price"><span>From</span> <strong>R1&nbsp;500</strong> <span>per month</span></div>
 <h3>Reliable monthly control</h3>
 <p>For businesses that need consistent records and compliance support.</p>
-<ul><li>Monthly bookkeeping</li><li>Books on LedgrFlow cloud accounting</li><li>CIPC annual returns</li><li>Annual financial statements as an add-on</li></ul>
+<ul><li>Monthly bookkeeping</li><li>Books on LedgrFlow cloud accounting</li><li>CIPC annual returns</li><li>VAT returns and payroll as an add-on</li><li>Annual financial statements as an add-on</li></ul>
 </div>
 <div class="pkg-card pkg-popular">
 <div class="pkg-name">Professional <span class="pkg-flag">Most popular</span></div>
 <div class="pkg-price"><span>From</span> <strong>R3&nbsp;000</strong> <span>per month</span></div>
 <h3>Closer performance support</h3>
 <p>For growing businesses that need clearer information throughout the year.</p>
-<ul><li>Everything in Essentials</li><li>Annual financial statements included</li><li>Management accounts every 2 months</li><li>Performance review</li><li>Decision-ready reporting</li></ul>
+<ul><li>Everything in Essentials</li><li>VAT returns and payroll included</li><li>Annual financial statements included</li><li>Management accounts every 2 months</li><li>Performance review</li><li>Decision-ready reporting</li></ul>
 </div>
 <div class="pkg-card">
 <div class="pkg-name">Enterprise</div>
