@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Invoice Generator | A&amp;T Business Services</title>
+<meta name="description" content="Create a professional South African invoice or tax invoice for free. Add your logo, VAT and banking details, check it against SARS tax invoice rules and download a PDF. Nothing you type leaves your browser.">
+<link rel="canonical" href="https://aandtgroup.co.za/invoice-generator.html">
+<meta property="og:title" content="Free Invoice Generator | A&amp;T Business Services">
+<meta property="og:description" content="Make a professional invoice or tax invoice in a few minutes and download it as a PDF. Free, with nothing saved on our side.">
+<meta property="og:url" content="https://aandtgroup.co.za/invoice-generator.html">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/invoice-tool.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body class="inner-page invoice-tool-page">
+<nav id="nav" class="inner-nav">
+<a href="index.html" class="nav-logo" aria-label="A&amp;T Business Services home"><img src="assets/at-logo.png" alt="A&amp;T Business Services" class="brand-lockup"></a>
+<ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="accounting-checklist.html">Assessment</a></li><li><a href="insights/">Insights</a></li><li><a href="https://ledgrflow.co.za">LedgrFlow</a></li></ul>
+<a href="finance-review.html" class="nav-cta">Book a Finance Review</a>
+<button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mob-menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob-menu" aria-hidden="true"><a href="index.html">Home</a><a href="services.html">Services</a><a href="accounting-checklist.html">Assessment</a><a href="insights/">Insights</a><a href="https://ledgrflow.co.za">LedgrFlow</a><a href="finance-review.html">Book a Finance Review</a></div>
+<main class="inner-main">
+<section class="inner-hero"><div class="section-wrap"><div class="tag">Free Business Resource</div><h1>Make a professional invoice<br><em>in a few minutes.</em></h1><p>Fill in your details, watch the invoice build as you type and download it as a PDF. VAT vendors can check it against SARS tax invoice rules. Nothing you type leaves your browser.</p></div></section>
+
+<section class="inner-content it-section">
+<div class="section-wrap it-grid">
+
+<form class="light-form it-form" id="it-form" novalidate>
+<fieldset class="it-group">
+<legend>Your business</legend>
+<div class="it-logo">
+<button type="button" class="it-logo-pick" id="it-logo-pick"><span id="it-logo-text">Add your logo (optional)</span><img id="it-logo-img" alt="Your logo" hidden></button>
+<input type="file" id="it-logo-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+<button type="button" class="it-link-btn" id="it-logo-clear" hidden>Remove logo</button>
+</div>
+<div class="fg"><label for="co-name">Business name</label><input id="co-name" class="fc" type="text" placeholder="Your Business (Pty) Ltd" autocomplete="organization"></div>
+<div class="it-row">
+<div class="fg"><label for="co-reg">Registration number</label><input id="co-reg" class="fc" type="text" placeholder="2024/123456/07"></div>
+<div class="fg"><label for="co-vatreg">Registered for VAT?</label><select id="co-vatreg" class="fc"><option value="yes" selected>Yes, I'm a VAT vendor</option><option value="no">No</option></select></div>
+</div>
+<div class="fg it-vat-only"><label for="co-vat">VAT number</label><input id="co-vat" class="fc" type="text" inputmode="numeric" placeholder="4123456789"></div>
+<div class="fg"><label for="co-addr">Address</label><textarea id="co-addr" class="fc" rows="3" placeholder="Street, suburb&#10;City, postal code"></textarea></div>
+<div class="it-row">
+<div class="fg"><label for="co-email">Email</label><input id="co-email" class="fc" type="email" placeholder="accounts@yourbusiness.co.za" autocomplete="email"></div>
+<div class="fg"><label for="co-phone">Phone</label><input id="co-phone" class="fc" type="tel" placeholder="+27 ..." autocomplete="tel"></div>
+</div>
+<div class="fg"><label for="accent-picker">Brand colour</label><div class="it-colour"><input type="color" id="accent-picker" value="#18293d" aria-label="Pick a brand colour"><input id="accent-hex" class="fc" type="text" value="#18293D" maxlength="7" aria-label="Brand colour as a hex code"></div></div>
+</fieldset>
+
+<fieldset class="it-group">
+<legend>Invoice</legend>
+<div class="it-row">
+<div class="fg"><label for="doc-title">Document</label><select id="doc-title" class="fc"><option value="Tax Invoice" selected>Tax Invoice</option><option value="Invoice">Invoice</option><option value="Pro Forma Invoice">Pro forma invoice</option><option value="Credit Note">Credit note</option></select></div>
+<div class="fg"><label for="inv-num">Number</label><input id="inv-num" class="fc" type="text" value="INV-001"></div>
+</div>
+<div class="it-row">
+<div class="fg"><label for="inv-date">Issue date</label><input id="inv-date" class="fc" type="date"></div>
+<div class="fg"><label for="inv-due">Due date</label><input id="inv-due" class="fc" type="date"></div>
+</div>
+<div class="fg"><label for="stamp">Stamp</label><select id="stamp" class="fc"><option value="" selected>None</option><option value="paid">Paid</option><option value="overdue">Overdue</option></select></div>
+</fieldset>
+
+<fieldset class="it-group">
+<legend>Customer</legend>
+<div class="fg"><label for="client-select">Customers on this invoice session</label><div class="it-client-row"><select id="client-select" class="fc"><option value="">Pick a customer you added...</option></select><button type="button" class="it-small-btn" id="client-save">Add</button><button type="button" class="it-small-btn" id="client-remove">Remove</button></div></div>
+<div class="fg"><label for="cl-name">Customer name</label><input id="cl-name" class="fc" type="text" placeholder="Customer (Pty) Ltd"></div>
+<div class="fg"><label for="cl-addr">Address</label><textarea id="cl-addr" class="fc" rows="3" placeholder="Street, suburb&#10;City, postal code"></textarea></div>
+<div class="it-row">
+<div class="fg it-vat-only"><label for="cl-vat">Customer VAT number</label><input id="cl-vat" class="fc" type="text" inputmode="numeric" placeholder="If they're a VAT vendor"></div>
+<div class="fg"><label for="cl-email">Customer email</label><input id="cl-email" class="fc" type="email" placeholder="Optional"></div>
+</div>
+</fieldset>
+
+<fieldset class="it-group">
+<legend>Items</legend>
+<div class="it-items-head" aria-hidden="true"><span>Description</span><span>Qty</span><span>Unit price (R)</span><span></span></div>
+<div id="items-container" class="it-items"></div>
+<button type="button" class="it-add-btn" id="item-add">+ Add a line</button>
+<div class="it-row it-vat-only">
+<div class="fg"><label for="price-mode">Prices</label><select id="price-mode" class="fc"><option value="excl" selected>Exclude VAT</option><option value="incl">Include VAT</option></select></div>
+<div class="fg"><label for="vat-pct">VAT rate (%)</label><input id="vat-pct" class="fc" type="number" value="15" min="0" max="100" step="0.01"></div>
+</div>
+<div class="it-row">
+<div class="fg"><label for="disc-val">Discount</label><input id="disc-val" class="fc" type="number" min="0" step="0.01" placeholder="0"></div>
+<div class="fg"><label for="disc-type">Discount as</label><select id="disc-type" class="fc"><option value="amt" selected>Rand amount</option><option value="%">Percentage</option></select></div>
+</div>
+<div class="fg"><label for="amt-paid">Already paid (R)</label><input id="amt-paid" class="fc" type="number" min="0" step="0.01" placeholder="0"></div>
+</fieldset>
+
+<fieldset class="it-group">
+<legend>How to pay you</legend>
+<div class="it-row">
+<div class="fg"><label for="bank-name">Bank</label><input id="bank-name" class="fc" type="text" placeholder="e.g. FNB"></div>
+<div class="fg"><label for="bank-branch">Branch code</label><input id="bank-branch" class="fc" type="text" inputmode="numeric" placeholder="250655"></div>
+</div>
+<div class="fg"><label for="bank-acct-name">Account name</label><input id="bank-acct-name" class="fc" type="text"></div>
+<div class="it-row">
+<div class="fg"><label for="bank-acct-num">Account number</label><input id="bank-acct-num" class="fc" type="text" inputmode="numeric"></div>
+<div class="fg"><label for="bank-ref">Payment reference</label><input id="bank-ref" class="fc" type="text" value="INV-001"></div>
+</div>
+<div class="fg"><label for="inv-notes">Notes</label><textarea id="inv-notes" class="fc" rows="3">Payment is due within 30 days of the invoice date. Please use the invoice number as your payment reference. Thank you for your business.</textarea></div>
+</fieldset>
+
+<fieldset class="it-group">
+<legend>Keep a copy to reuse</legend>
+<p class="it-hint">Save your details as a small file on your device, then load it next time to start the next invoice. It never comes to A&amp;T.</p>
+<div class="it-row">
+<button type="button" class="it-small-btn it-wide" id="draft-save">Save details</button>
+<button type="button" class="it-small-btn it-wide" id="draft-load">Load saved details</button>
+</div>
+<input type="file" id="draft-input" accept=".json,application/json" hidden>
+<p class="it-status" id="draft-status" role="status" aria-live="polite"></p>
+</fieldset>
+</form>
+
+<div class="it-preview-col">
+<div class="it-preview-bar">
+<span class="it-preview-label">Live preview</span>
+<div class="it-actions">
+<button type="button" class="it-small-btn" id="print-btn">Print</button>
+<button type="button" class="btn-teal it-download" id="export-btn">Download PDF</button>
+</div>
+</div>
+<div class="it-paper-wrap"><div class="it-paper" id="invoice-preview"></div></div>
+<p class="it-status" id="export-status" role="status" aria-live="polite"></p>
+<div class="it-checks it-vat-only" id="check-wrap">
+<h3>SARS tax invoice check</h3>
+<div id="check-list"></div>
+<p class="it-hint">A guide to what SARS asks for on a tax invoice, not tax advice.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="it-after" id="it-after" hidden>
+<div class="section-wrap it-after-inner">
+<div class="tag">Your PDF is ready</div>
+<h2>Keep the next invoice in LedgrFlow.</h2>
+<p>LedgrFlow Free sends your invoices by email, shows who still owes you and puts every invoice in your books, so there's no retyping at month end.</p>
+<a href="https://app.ledgrflow.co.za/signup" class="btn-teal">Start LedgrFlow free</a>
+</div>
+</section>
+
+<section class="it-ledgrflow">
+<div class="section-wrap it-lf-grid">
+<div class="it-lf-copy">
+<div class="tag">From the makers of this tool</div>
+<h2>Invoices are easier<br><em>when they live in your books.</em></h2>
+<p>This tool makes the same invoice LedgrFlow does. In LedgrFlow, each invoice is numbered for you, emailed to your customer from the app and posted to your accounts, so your VAT and your debtors always agree.</p>
+</div>
+<div class="it-plans">
+<article class="it-plan">
+<h3>LedgrFlow Free</h3>
+<div class="it-price">R0</div>
+<p class="it-plan-sub">Free forever, for your first company</p>
+<ul><li>10 invoices and 10 quotes a month</li><li>Email invoices from the app</li><li>See who has paid and who still owes</li><li>Bank imports and your books in one place</li></ul>
+<a href="https://app.ledgrflow.co.za/signup" class="btn-teal">Start free</a>
+</article>
+<article class="it-plan it-plan-pro">
+<h3>LedgrFlow Pro</h3>
+<div class="it-price">R199<span>/month per company</span></div>
+<p class="it-plan-sub">or R1 990 a year</p>
+<ul><li>Everything in Free</li><li>Unlimited invoices, quotes and bank imports</li><li>More than one user on the company</li></ul>
+<a href="https://ledgrflow.co.za" class="it-link-light">See LedgrFlow</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="inner-cta"><div class="section-wrap inner-cta-row"><div><div class="tag tag-on-dark">Rather hand it over?</div><h2>Let A&amp;T run your books for you.</h2></div><a href="finance-review.html" class="btn-teal">Book a Finance Review</a></div></section>
+</main>
+<footer><div class="section-wrap"><div class="newsletter-signup">
+            <div class="newsletter-copy">
+                <h4>Newsletter</h4>
+                <p>Occasional updates and practical insights from A&amp;T. Unsubscribe at any time.</p>
+            </div>
+            <form class="newsletter-form" action="/api/newsletter/subscribe" method="POST">
+                <div class="newsletter-row">
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input id="newsletter-email" name="email" type="email" class="fc" placeholder="you@company.co.za" required maxlength="254" autocomplete="email">
+                    <button type="submit" class="btn-teal newsletter-btn">Subscribe</button>
+                </div>
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="newsletter-consent">
+                    <input type="checkbox" name="consent" value="yes" required>
+                    <span>I agree to receive the A&amp;T newsletter and know I can unsubscribe at any time. See our <a href="privacy-policy.html#newsletter" class="footer-inline-link">Privacy Policy</a>.</span>
+                </label>
+                <p class="newsletter-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 A&amp;T Business Services. All rights reserved. Registered in South Africa. | <a href="privacy-policy.html" class="footer-inline-link">Privacy Policy</a> | <a href="terms-of-use.html" class="footer-inline-link">Website Terms</a></p><div class="social-links"><a href="https://www.linkedin.com/company/a-and-t-business-services/" class="social-link">LinkedIn</a><a href="https://www.instagram.com/a_and_t_business_services" class="social-link">Instagram</a></div></div></div></footer>
+<script src="js/script.js"></script>
+<script src="js/vendor/jspdf-4.2.1.umd.min.js"></script>
+<script src="js/invoice-tool.js"></script>
+</body>
+</html>
