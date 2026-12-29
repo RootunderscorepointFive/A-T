@@ -3447,12 +3447,162 @@ footer .section-wrap > .newsletter-signup:first-child {
   }
 }
 
+/* Assessment ending: A&T packages */
+.assessment-packages {
+  border-top: 1px solid rgba(13, 31, 34, 0.12);
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pkg-card {
+  background: #fff;
+  border: 1px solid rgba(13, 31, 34, 0.12);
+  border-top: 3px solid var(--teal);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.pkg-popular {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+  border-top-color: var(--teal-light);
+}
+
+.pkg-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1rem;
+}
+
+.pkg-popular .pkg-name {
+  color: var(--teal-light);
+}
+
+.pkg-flag {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  background: var(--teal);
+  color: var(--ink);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+.pkg-price strong {
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.pkg-popular .pkg-price strong {
+  color: var(--white);
+}
+
+.pkg-price span {
+  font-size: 0.82rem;
+  color: var(--body-text);
+}
+
+.pkg-popular .pkg-price span,
+.pkg-popular p {
+  color: var(--white-80);
+}
+
+.pkg-card h3 {
+  font-size: 1.05rem;
+  margin: 1rem 0 0.5rem;
+  color: var(--ink);
+}
+
+.pkg-popular h3 {
+  color: var(--white);
+}
+
+.pkg-card p {
+  color: var(--body-text);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.pkg-card ul {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.pkg-card li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.pkg-card li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+}
+
+.pkg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.pkg-foot p {
+  color: var(--body-text);
+  font-size: 0.86rem;
+}
+
+.pkg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.pkg-link {
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--teal);
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .pkg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
   nav,
   .mob-menu,
   .inner-hero,
   .assessment-contact,
   .assessment-ledgrflow,
+  .assessment-packages,
   .inner-cta,
   footer,
   .assessment-result-actions,
