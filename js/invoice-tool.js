@@ -25,13 +25,44 @@
 
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-  const FIELD_IDS = ["co-name", "co-reg", "co-vatreg", "co-vat", "co-addr", "co-email", "co-phone", "doc-title", "stamp", "inv-num", "inv-date", "inv-due", "cl-name", "cl-addr", "cl-vat", "cl-email", "price-mode", "vat-pct", "disc-val", "disc-type", "amt-paid", "bank-name", "bank-branch", "bank-acct-name", "bank-acct-num", "bank-ref", "inv-notes"];
+  const FIELD_IDS = ["co-name", "co-reg", "co-vatreg", "co-vat", "co-addr", "co-email", "co-phone", "doc-title", "stamp", "inv-num", "orig-inv", "cn-reason", "inv-date", "inv-due", "cl-name", "cl-addr", "cl-vat", "cl-email", "price-mode", "vat-pct", "disc-val", "disc-type", "amt-paid", "bank-name", "bank-branch", "bank-acct-name", "bank-acct-num", "bank-ref", "inv-notes"];
 
   let items = [{ desc: "", qty: 1, price: 0 }];
   let logoData = null;
   let accent = "#18293D";
   let clients = [];
   let lastInvNum = g("inv-num").value;
+
+  // Each document type has its own number run, as in LedgrFlow (INV-0001, CN-0001).
+  // Tax invoices and plain invoices share INV. A number the person typed is left alone.
+  const PREFIX = { "Tax Invoice": "INV", Invoice: "INV", "Pro Forma Invoice": "PF", "Credit Note": "CN" };
+  const nextSeq = { INV: 1, PF: 1, CN: 1 };
+  const autoNumber = (type) => {
+    const p = PREFIX[type] || "INV";
+    return `${p}-${String(nextSeq[p]).padStart(4, "0")}`;
+  };
+  let numberIsAuto = g("inv-num").value === autoNumber(g("doc-title").value);
+  let lastDocType = g("doc-title").value;
+
+  // The starting note asks for payment, which doesn't fit a credit note.
+  const INVOICE_NOTE = g("inv-notes").value;
+  const CREDIT_NOTE_NOTE = "This credit note reduces the amount you owe us by the total shown.";
+
+  function followDocType() {
+    const type = val("doc-title");
+    if (type === lastDocType) return;
+    const notes = g("inv-notes");
+    if (type === "Credit Note" && notes.value === INVOICE_NOTE) notes.value = CREDIT_NOTE_NOTE;
+    else if (lastDocType === "Credit Note" && notes.value === CREDIT_NOTE_NOTE) notes.value = INVOICE_NOTE;
+    lastDocType = type;
+    if (!numberIsAuto) return;
+    const next = autoNumber(type);
+    if (g("bank-ref").value === g("inv-num").value) g("bank-ref").value = next;
+    g("inv-num").value = next;
+    lastInvNum = next;
+  }
+
+  const isCreditNote = () => val("doc-title") === "Credit Note";
 
   // ---------- Helpers ----------
 
@@ -111,7 +142,7 @@
       vatAmt = (afterDisc * vatPct) / 100;
       total = afterDisc + vatAmt;
     }
-    const paid = num("amt-paid");
+    const paid = val("doc-title") === "Credit Note" ? 0 : num("amt-paid");
     return { entered, discAmt, subtotalExcl, vatAmt, total, paid, balance: total - paid, mode, vatPct, vat };
   }
 
@@ -124,7 +155,7 @@
       rows.push(["Less: amount paid", money(-t.paid), false]);
       rows.push(["Balance due", money(t.balance), true]);
     } else {
-      rows.push(["Total", money(t.total), true]);
+      rows.push([isCreditNote() ? "Total credit" : "Total", money(t.total), true]);
     }
     return rows;
   }
@@ -138,8 +169,23 @@
       list.innerHTML = "";
       return;
     }
+    if (title === "Credit Note") {
+      const cn = [];
+      const cnVat = trimmed("co-vat");
+      cn.push([true, "Shows the words Credit Note"]);
+      cn.push([/^4\d{9}$/.test(cnVat), cnVat ? "Your VAT number" : "Add your VAT number"]);
+      cn.push([!!(trimmed("co-name") && trimmed("co-addr")), "Your business name and address"]);
+      cn.push([!!(trimmed("cl-name") && trimmed("cl-addr")), "Your customer's name and address"]);
+      cn.push([!!trimmed("cl-vat"), "Your customer's VAT number, if they're a VAT vendor"]);
+      cn.push([!!val("inv-date"), "The date it was issued"]);
+      cn.push([!!trimmed("orig-inv"), "The original invoice number, so the sale it corrects can be found"]);
+      cn.push([!!trimmed("cn-reason"), "A short reason for the credit"]);
+      cn.push([t.vatPct > 0, t.vatPct > 0 ? "The credit amount and the VAT on it" : "VAT is at 0%: only right if the original sale was zero-rated"]);
+      list.innerHTML = cn.map(([ok, text]) => `<div class="inv-check ${ok ? "ok" : "warn"}">${esc(text)}</div>`).join("");
+      return;
+    }
     if (title !== "Tax Invoice") {
-      list.innerHTML = `<div class="inv-check warn">Set the document to Tax Invoice to check it against SARS rules.</div>`;
+      list.innerHTML = `<div class="inv-check warn">Set the document to Tax Invoice or Credit note to check it against SARS rules.</div>`;
       return;
     }
     const checks = [];
@@ -160,6 +206,24 @@
     list.innerHTML = checks.map(([ok, text]) => `<div class="inv-check ${ok ? "ok" : "warn"}">${esc(text)}</div>`).join("");
   }
 
+  // The four boxes across the top: what they hold depends on the document.
+  function metaCols(t) {
+    if (isCreditNote()) {
+      return [
+        ["Issue date", fmtDate(val("inv-date")) || "-", false],
+        ["Original invoice", trimmed("orig-inv") || "-", false],
+        ["Credit note ref", trimmed("inv-num") || "-", false],
+        ["Credit amount", money(t.total), true],
+      ];
+    }
+    return [
+      ["Issue date", fmtDate(val("inv-date")) || "-", false],
+      ["Due date", fmtDate(val("inv-due")) || "-", false],
+      ["Invoice ref", trimmed("inv-num") || "-", false],
+      [t.paid > 0 ? "Balance due" : "Amount due", money(t.balance), true],
+    ];
+  }
+
   // ---------- Live preview ----------
 
   function render() {
@@ -170,7 +234,9 @@
     const docTitle = (val("doc-title") || "Invoice").toUpperCase();
     const coName = trimmed("co-name");
     const invNum = trimmed("inv-num");
-    const stamp = val("stamp");
+    const cn = isCreditNote();
+    root.classList.toggle("it-cn", cn);
+    const stamp = cn ? "" : val("stamp");
     const placeholder = (s, fallback) => (s ? esc(s) : `<span class="inv-muted">${fallback}</span>`);
 
     const fromLines = [];
@@ -198,16 +264,14 @@
       logoData ? `<img src="${esc(logoData)}" class="inv-logo" alt="">` : `<div class="inv-word">${placeholder(coName, "Your Business")}</div>`
     }</div><div class="inv-title-block"><div class="inv-word${docTitle.length > 11 ? " small" : ""}">${esc(docTitle)}</div><div class="inv-number">${esc(invNum)}</div></div></div>`;
     html += `<div class="inv-parties"><div>${logoData ? `<div class="inv-from-name">${placeholder(coName, "Your Business")}</div>` : ""}<div class="inv-detail">${fromLines.join("<br>")}</div></div>`;
-    html += `<div class="inv-to"><div class="inv-to-label">Billed to</div><div class="inv-to-name">${placeholder(trimmed("cl-name"), "Customer name")}</div><div class="inv-detail">${toLines.join("<br>")}</div></div></div>`;
-    html += `<div class="inv-meta-strip">
-      <div><div class="inv-meta-key">Issue date</div><div class="inv-meta-val">${esc(fmtDate(val("inv-date")) || "-")}</div></div>
-      <div><div class="inv-meta-key">Due date</div><div class="inv-meta-val">${esc(fmtDate(val("inv-due")) || "-")}</div></div>
-      <div><div class="inv-meta-key">Invoice ref</div><div class="inv-meta-val">${esc(invNum || "-")}</div></div>
-      <div><div class="inv-meta-key">${t.paid > 0 ? "Balance due" : "Amount due"}</div><div class="inv-meta-val highlight">${esc(money(t.balance))}</div></div>
-    </div>`;
+    html += `<div class="inv-to"><div class="inv-to-label">${cn ? "Credited to" : "Billed to"}</div><div class="inv-to-name">${placeholder(trimmed("cl-name"), "Customer name")}</div><div class="inv-detail">${toLines.join("<br>")}</div></div></div>`;
+    html += `<div class="inv-meta-strip">${metaCols(t)
+      .map(([k, v, hl]) => `<div><div class="inv-meta-key">${esc(k)}</div><div class="inv-meta-val${hl ? " highlight" : ""}">${esc(v)}</div></div>`)
+      .join("")}</div>`;
+    if (cn && trimmed("cn-reason")) html += `<div class="inv-reason"><strong>Reason:</strong> ${esc(trimmed("cn-reason"))}</div>`;
     html += `<table class="inv-lines"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>${lineRows}</tbody></table>`;
     html += `<div class="inv-totals-wrap"><div class="inv-totals">${rows}</div></div>`;
-    if (trimmed("bank-name") || trimmed("bank-acct-num")) {
+    if (!cn && (trimmed("bank-name") || trimmed("bank-acct-num"))) {
       html += `<div class="inv-bank"><strong>Payment details</strong><br>Bank: ${esc(trimmed("bank-name"))} &nbsp;|&nbsp; Branch code: ${esc(trimmed("bank-branch"))}<br>Account name: ${esc(trimmed("bank-acct-name"))} &nbsp;|&nbsp; Account number: ${esc(trimmed("bank-acct-num"))}<br>Reference: <strong>${esc(trimmed("bank-ref"))}</strong></div>`;
     }
     if (trimmed("inv-notes")) html += `<div class="inv-notes">${multiline(trimmed("inv-notes"))}</div>`;
@@ -367,6 +431,7 @@
   g("inv-num").addEventListener("input", (e) => {
     if (g("bank-ref").value === lastInvNum) g("bank-ref").value = e.target.value;
     lastInvNum = e.target.value;
+    numberIsAuto = e.target.value === autoNumber(val("doc-title"));
   });
 
   // ---------- Saving files ----------
@@ -433,6 +498,8 @@
         logoData = typeof state.logoData === "string" && state.logoData.startsWith("data:image/") ? state.logoData : null;
         showLogo();
         lastInvNum = g("inv-num").value;
+        lastDocType = val("doc-title");
+        numberIsAuto = false;
         refreshClientSelect();
         syncVatRegistration();
         renderItemInputs();
@@ -459,6 +526,7 @@
       if (g("bank-ref").value === g("inv-num").value) g("bank-ref").value = next;
       g("inv-num").value = next;
       lastInvNum = next;
+      numberIsAuto = false;
       render();
       setStatus(status, `Now on ${next}.`);
     });
@@ -517,7 +585,8 @@
     const t = computeTotals();
     const docTitle = (val("doc-title") || "Invoice").toUpperCase();
     const invNum = trimmed("inv-num");
-    const stamp = val("stamp");
+    const cn = isCreditNote();
+    const stamp = cn ? "" : val("stamp");
     let y = MT;
 
     function drawTableHeader() {
@@ -589,7 +658,7 @@
     const contact = [trimmed("co-email"), trimmed("co-phone")].filter(Boolean).join("  |  ");
     if (contact) leftLines.push({ text: contact });
 
-    const rightLines = [{ text: "BILLED TO", size: 6.5, color: LIGHT, bold: true }];
+    const rightLines = [{ text: cn ? "CREDITED TO" : "BILLED TO", size: 6.5, color: LIGHT, bold: true }];
     rightLines.push({ text: trimmed("cl-name"), bold: true, size: 9.5, color: DARK });
     trimmed("cl-addr").split("\n").filter((l) => l.trim()).forEach((l) => rightLines.push({ text: l }));
     if (t.vat && trimmed("cl-vat")) rightLines.push({ text: `VAT: ${trimmed("cl-vat")}` });
@@ -612,12 +681,8 @@
     const stripH = 15;
     pdf.setFillColor(...tint(acc, 0.92));
     pdf.roundedRect(ML, y, CW, stripH, 2, 2, "F");
-    [
-      ["ISSUE DATE", fmtDate(val("inv-date")) || "-", false],
-      ["DUE DATE", fmtDate(val("inv-due")) || "-", false],
-      ["INVOICE REF", invNum || "-", false],
-      [t.paid > 0 ? "BALANCE DUE" : "AMOUNT DUE", money(t.balance), true],
-    ].forEach(([key, v, hl], i) => {
+    metaCols(t).forEach(([key, v, hl], i) => {
+      key = key.toUpperCase();
       const x = ML + 5 + i * (CW / 4);
       pdf.setFont("helvetica", "bold"); pdf.setFontSize(5.8); pdf.setTextColor(...GRAY);
       pdf.text(key, x, y + 5.4);
@@ -627,6 +692,13 @@
       pdf.text(pdfSafe(String(v)), x, y + 11.2);
     });
     y += stripH + 9;
+    if (cn && trimmed("cn-reason")) {
+      pdf.setFontSize(8);
+      const reasonLines = pdf.splitTextToSize(pdfSafe(`Reason: ${trimmed("cn-reason")}`), CW);
+      pdf.setFont("helvetica", "normal"); pdf.setTextColor(...DARK);
+      pdf.text(reasonLines, ML, y - 3);
+      y += reasonLines.length * 4 + 2;
+    }
 
     // Lines
     drawTableHeader();
@@ -672,7 +744,7 @@
     y += 6;
 
     // Payment details
-    if (trimmed("bank-name") || trimmed("bank-acct-num")) {
+    if (!cn && (trimmed("bank-name") || trimmed("bank-acct-num"))) {
       const bankH = 25;
       ensureSpace(bankH + 4);
       pdf.setFillColor(249, 249, 248);
@@ -744,11 +816,13 @@
   root.addEventListener("input", (e) => {
     if (e.target.closest("#items-container")) return;
     if (e.target.id === "co-vatreg") syncVatRegistration();
+    if (e.target.id === "doc-title" || e.target.id === "co-vatreg") followDocType();
     render();
   });
   root.addEventListener("change", (e) => {
-    if (e.target.id === "co-vatreg") {
-      syncVatRegistration();
+    if (e.target.id === "co-vatreg" || e.target.id === "doc-title") {
+      if (e.target.id === "co-vatreg") syncVatRegistration();
+      followDocType();
       render();
     }
   });
