@@ -70,7 +70,7 @@
 
 <fieldset class="it-group">
 <legend>Customer</legend>
-<div class="fg"><label for="client-select">Customers on this invoice session</label><div class="it-client-row"><select id="client-select" class="fc"><option value="">Pick a customer you added...</option></select><button type="button" class="it-small-btn" id="client-save">Add</button><button type="button" class="it-small-btn" id="client-remove">Remove</button></div></div>
+<div class="fg"><label for="client-select">Customers on this invoice session</label><div class="it-client-row"><select id="client-select" class="fc"><option value="">Pick a customer</option></select><button type="button" class="it-small-btn" id="client-save">Add</button><button type="button" class="it-small-btn" id="client-remove">Remove</button></div></div>
 <div class="fg"><label for="cl-name">Customer name</label><input id="cl-name" class="fc" type="text" placeholder="Customer (Pty) Ltd"></div>
 <div class="fg"><label for="cl-addr">Address</label><textarea id="cl-addr" class="fc" rows="3" placeholder="Street, suburb&#10;City, postal code"></textarea></div>
 <div class="it-row">
@@ -81,12 +81,11 @@
 
 <fieldset class="it-group">
 <legend>Items</legend>
-<div class="it-items-head" aria-hidden="true"><span>Description</span><span>Qty</span><span>Unit price (R)</span><span></span></div>
 <div id="items-container" class="it-items"></div>
 <button type="button" class="it-add-btn" id="item-add">+ Add a line</button>
 <div class="it-row it-vat-only">
 <div class="fg"><label for="price-mode">Prices</label><select id="price-mode" class="fc"><option value="excl" selected>Exclude VAT</option><option value="incl">Include VAT</option></select></div>
-<div class="fg"><label for="vat-pct">VAT rate (%)</label><input id="vat-pct" class="fc" type="number" value="15" min="0" max="100" step="0.01"></div>
+<div class="fg"><label for="vat-pct">Standard VAT rate (%)</label><input id="vat-pct" class="fc" type="number" value="15" min="0" max="100" step="0.01"></div>
 </div>
 <div class="it-row">
 <div class="fg"><label for="disc-val">Discount</label><input id="disc-val" class="fc" type="number" min="0" step="0.01" placeholder="0"></div>
@@ -156,7 +155,7 @@
 <div class="it-lf-copy">
 <div class="tag">From the makers of this tool</div>
 <h2>Invoices are easier<br><em>when they live in your books.</em></h2>
-<p>This tool makes the same invoice LedgrFlow does. In LedgrFlow, each invoice is numbered for you, emailed to your customer from the app and posted to your accounts, so your VAT and your debtors always agree.</p>
+<p>This tool makes the same invoice LedgrFlow does. In LedgrFlow, each invoice is numbered for you, emailed to your customer from the app and posted to your accounts, so your VAT and what customers owe you come from the same entry.</p>
 </div>
 <div class="it-plans">
 <article class="it-plan">

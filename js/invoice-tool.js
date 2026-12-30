@@ -27,7 +27,10 @@
 
   const FIELD_IDS = ["co-name", "co-reg", "co-vatreg", "co-vat", "co-addr", "co-email", "co-phone", "doc-title", "stamp", "inv-num", "orig-inv", "cn-reason", "inv-date", "inv-due", "cl-name", "cl-addr", "cl-vat", "cl-email", "price-mode", "vat-pct", "disc-val", "disc-type", "amt-paid", "bank-name", "bank-branch", "bank-acct-name", "bank-acct-num", "bank-ref", "inv-notes"];
 
-  let items = [{ desc: "", qty: 1, price: 0 }];
+  // How a line is taxed: at the standard rate, zero-rated or exempt.
+  const VAT_KINDS = { std: "Standard", zero: "Zero-rated", exempt: "Exempt" };
+  const newItem = () => ({ desc: "", qty: 1, price: 0, vat: "std" });
+  let items = [newItem()];
   let logoData = null;
   let accent = "#18293D";
   let clients = [];
@@ -45,8 +48,22 @@
   let lastDocType = g("doc-title").value;
 
   // The starting note asks for payment, which doesn't fit a credit note.
-  const INVOICE_NOTE = g("inv-notes").value;
+  let INVOICE_NOTE = g("inv-notes").value;
   const CREDIT_NOTE_NOTE = "This credit note reduces the amount you owe us by the total shown.";
+
+  // The payment note says the terms the dates give, until the person rewrites it.
+  function noteForDates() {
+    const from = val("inv-date"), to = val("inv-due");
+    const days = from && to ? Math.round((new Date(to + "T12:00:00") - new Date(from + "T12:00:00")) / 86400000) : null;
+    const when = days === null || days < 0 ? "" : days === 0 ? "Payment is due on the invoice date. " : `Payment is due within ${days} day${days === 1 ? "" : "s"} of the invoice date. `;
+    return `${when}Please use the invoice number as your payment reference. Thank you for your business.`;
+  }
+
+  function followDueDate() {
+    const next = noteForDates();
+    if (g("inv-notes").value === INVOICE_NOTE) g("inv-notes").value = next;
+    INVOICE_NOTE = next;
+  }
 
   function followDocType() {
     const type = val("doc-title");
@@ -98,12 +115,18 @@
     return `${parseInt(d, 10)} ${MONTHS[parseInt(m, 10) - 1] || ""} ${y}`.trim();
   }
 
+  // Whole cents, so every line, the VAT and the totals add up as printed.
+  const cents = (n) => Math.round((Number(n) || 0) * 100 + (n < 0 ? -1e-6 : 1e-6)) / 100;
+  const lineAmount = (it) => cents((Number(it.qty) || 0) * (Number(it.price) || 0));
+  const mixedVat = () => isVatVendor() && items.some((it) => it.vat !== "std");
+  const vatLabel = (it) => (it.vat === "std" ? `${num("vat-pct")}%` : it.vat === "zero" ? "0%" : "Exempt");
+
   // South African format, as LedgrFlow prints it: R 5 000.00, negatives in brackets.
   function money(n) {
     const v = Math.round(Math.abs(Number(n) || 0) * 100) / 100;
     const [intPart, dec] = v.toFixed(2).split(".");
     const s = `${intPart.replace(/\B(?=(\d{3})+(?!\d))/g, " ")}.${dec}`;
-    return n < 0 ? `R (${s})` : `R ${s}`;
+    return n < 0 ? `(R ${s})` : `R ${s}`;
   }
 
   function localISO(d) {
@@ -122,28 +145,21 @@
 
   // ---------- Totals ----------
 
+  // A discount comes off every line in proportion, so the VAT falls with it.
   function computeTotals() {
-    const entered = items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+    const entered = cents(items.reduce((s, it) => s + lineAmount(it), 0));
     const vat = isVatVendor();
     const vatPct = vat ? num("vat-pct") : 0;
     const discRaw = num("disc-val");
-    const discAmt = val("disc-type") === "%" ? (entered * discRaw) / 100 : discRaw;
-    const afterDisc = entered - discAmt;
+    const discAmt = cents(val("disc-type") === "%" ? (entered * discRaw) / 100 : discRaw);
+    const afterDisc = cents(entered - discAmt);
     const mode = vat ? val("price-mode") : "excl";
-    let subtotalExcl;
-    let vatAmt;
-    let total;
-    if (mode === "incl") {
-      total = afterDisc;
-      subtotalExcl = afterDisc / (1 + vatPct / 100);
-      vatAmt = total - subtotalExcl;
-    } else {
-      subtotalExcl = afterDisc;
-      vatAmt = (afterDisc * vatPct) / 100;
-      total = afterDisc + vatAmt;
-    }
-    const paid = val("doc-title") === "Credit Note" ? 0 : num("amt-paid");
-    return { entered, discAmt, subtotalExcl, vatAmt, total, paid, balance: total - paid, mode, vatPct, vat };
+    const standard = items.reduce((s, it) => s + (vat && it.vat === "std" ? lineAmount(it) : 0), 0);
+    const taxed = entered ? (standard / entered) * afterDisc : 0;
+    const vatAmt = cents(mode === "incl" ? (taxed * vatPct) / (100 + vatPct) : (taxed * vatPct) / 100);
+    const total = mode === "incl" ? afterDisc : cents(afterDisc + vatAmt);
+    const paid = val("doc-title") === "Credit Note" ? 0 : cents(num("amt-paid"));
+    return { entered, discAmt, vatAmt, total, paid, balance: cents(total - paid), mode, vatPct, vat, charged: vat && vatPct > 0 && standard > 0 };
   }
 
   function totalRows(t) {
@@ -180,7 +196,7 @@
       cn.push([!!val("inv-date"), "The date it was issued"]);
       cn.push([!!trimmed("orig-inv"), "The original invoice number, so the sale it corrects can be found"]);
       cn.push([!!trimmed("cn-reason"), "A short reason for the credit"]);
-      cn.push([t.vatPct > 0, t.vatPct > 0 ? "The credit amount and the VAT on it" : "VAT is at 0%: only right if the original sale was zero-rated"]);
+      cn.push([t.charged, t.charged ? "The credit amount and the VAT on it" : "No VAT on this credit: only right if the original sale had none"]);
       list.innerHTML = cn.map(([ok, text]) => `<div class="inv-check ${ok ? "ok" : "warn"}">${esc(text)}</div>`).join("");
       return;
     }
@@ -198,7 +214,7 @@
     checks.push([!!val("inv-date"), "The date it was issued"]);
     const itemsOk = items.length > 0 && items.every((it) => String(it.desc).trim() && it.qty > 0);
     checks.push([itemsOk, "A description and quantity on every line"]);
-    checks.push([t.vatPct > 0, t.vatPct > 0 ? "The VAT charged" : "VAT is at 0%: only right for zero-rated supplies"]);
+    checks.push([t.charged, t.charged ? "The VAT charged" : "No VAT is charged: only right if every line is zero-rated or exempt"]);
     if (t.total > 5000) {
       checks.push([!!(trimmed("cl-name") && trimmed("cl-addr")), "Your customer's name and address (needed over R5 000)"]);
       checks.push([!!trimmed("cl-vat"), "Your customer's VAT number (needed over R5 000 if they're a VAT vendor)"]);
@@ -254,8 +270,10 @@
       .map(([label, v, grand]) => `<div class="inv-totals-row${grand ? " grand" : ""}"><span>${esc(label)}</span><span>${esc(v)}</span></div>`)
       .join("");
 
+    // The VAT column shows when the lines are not all taxed alike.
+    const mixed = mixedVat();
     const lineRows = items
-      .map((it) => `<tr><td>${esc(it.desc) || '<span class="inv-muted">Description</span>'}</td><td>${esc(it.qty)}</td><td>${esc(money(it.price))}</td><td>${esc(money((Number(it.qty) || 0) * (Number(it.price) || 0)))}</td></tr>`)
+      .map((it) => `<tr><td>${esc(it.desc) || '<span class="inv-muted">Description</span>'}</td><td>${esc(it.qty)}</td><td>${esc(money(it.price))}</td>${mixed ? `<td>${esc(vatLabel(it))}</td>` : ""}<td>${esc(money(lineAmount(it)))}</td></tr>`)
       .join("");
 
     let html = "";
@@ -269,7 +287,7 @@
       .map(([k, v, hl]) => `<div><div class="inv-meta-key">${esc(k)}</div><div class="inv-meta-val${hl ? " highlight" : ""}">${esc(v)}</div></div>`)
       .join("")}</div>`;
     if (cn && trimmed("cn-reason")) html += `<div class="inv-reason"><strong>Reason:</strong> ${esc(trimmed("cn-reason"))}</div>`;
-    html += `<table class="inv-lines"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>${lineRows}</tbody></table>`;
+    html += `<table class="inv-lines"><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th>${mixed ? "<th>VAT</th>" : ""}<th>Amount</th></tr></thead><tbody>${lineRows}</tbody></table>`;
     html += `<div class="inv-totals-wrap"><div class="inv-totals">${rows}</div></div>`;
     if (!cn && (trimmed("bank-name") || trimmed("bank-acct-num"))) {
       html += `<div class="inv-bank"><strong>Payment details</strong><br>Bank: ${esc(trimmed("bank-name"))} &nbsp;|&nbsp; Branch code: ${esc(trimmed("bank-branch"))}<br>Account name: ${esc(trimmed("bank-acct-name"))} &nbsp;|&nbsp; Account number: ${esc(trimmed("bank-acct-num"))}<br>Reference: <strong>${esc(trimmed("bank-ref"))}</strong></div>`;
@@ -302,8 +320,9 @@
       .map(
         (it, i) => `<div class="it-item" data-i="${i}">
           <input class="fc it-desc" type="text" data-k="desc" placeholder="What you supplied" aria-label="Line ${i + 1} description" value="${esc(it.desc)}">
-          <input class="fc" type="number" data-k="qty" min="0" step="any" aria-label="Line ${i + 1} quantity" value="${esc(it.qty)}">
-          <input class="fc" type="number" data-k="price" min="0" step="0.01" aria-label="Line ${i + 1} unit price in rand" placeholder="0.00" value="${it.price ? esc(it.price) : ""}">
+          <label class="it-mini">Qty<input class="fc" type="number" data-k="qty" min="0" step="any" aria-label="Line ${i + 1} quantity" value="${esc(it.qty)}"></label>
+          <label class="it-mini">Unit price (R)<input class="fc" type="number" data-k="price" min="0" step="0.01" aria-label="Line ${i + 1} unit price in rand" placeholder="0.00" value="${it.price ? esc(it.price) : ""}"></label>
+          <label class="it-mini it-vat-only">VAT<select class="fc" data-k="vat" aria-label="Line ${i + 1} VAT">${Object.entries(VAT_KINDS).map(([k, l]) => `<option value="${k}"${it.vat === k ? " selected" : ""}>${l}</option>`).join("")}</select></label>
           <button type="button" class="it-remove" data-remove="${i}" aria-label="Remove line ${i + 1}">&times;</button>
         </div>`
       )
@@ -315,7 +334,7 @@
     const k = e.target.dataset.k;
     if (!row || !k) return;
     const it = items[Number(row.dataset.i)];
-    it[k] = k === "desc" ? e.target.value : parseFloat(e.target.value) || 0;
+    it[k] = k === "desc" || k === "vat" ? e.target.value : parseFloat(e.target.value) || 0;
     render();
   });
 
@@ -323,13 +342,13 @@
     const b = e.target.closest("[data-remove]");
     if (!b) return;
     items.splice(Number(b.dataset.remove), 1);
-    if (!items.length) items.push({ desc: "", qty: 1, price: 0 });
+    if (!items.length) items.push(newItem());
     renderItemInputs();
     render();
   });
 
   g("item-add").addEventListener("click", () => {
-    items.push({ desc: "", qty: 1, price: 0 });
+    items.push(newItem());
     renderItemInputs();
     render();
     const rows = g("items-container").querySelectorAll(".it-desc");
@@ -392,7 +411,7 @@
 
   function refreshClientSelect() {
     const sel = g("client-select");
-    sel.innerHTML = '<option value="">Pick a customer you added...</option>' + clients.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+    sel.innerHTML = '<option value="">Pick a customer</option>' + clients.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
   }
 
   g("client-save").addEventListener("click", () => {
@@ -485,7 +504,7 @@
           if (id in state.fields && typeof state.fields[id] === "string") g(id).value = state.fields[id];
         });
         if (Array.isArray(state.items) && state.items.length) {
-          items = state.items.map((it) => ({ desc: String(it.desc || ""), qty: Number(it.qty) || 0, price: Number(it.price) || 0 }));
+          items = state.items.map((it) => ({ desc: String(it.desc || ""), qty: Number(it.qty) || 0, price: Number(it.price) || 0, vat: VAT_KINDS[it.vat] ? it.vat : "std" }));
         }
         if (Array.isArray(state.clients)) {
           clients = state.clients.filter((c) => c && c.name).map((c) => ({ name: String(c.name), addr: String(c.addr || ""), vat: String(c.vat || ""), email: String(c.email || "") }));
@@ -499,6 +518,7 @@
         showLogo();
         lastInvNum = g("inv-num").value;
         lastDocType = val("doc-title");
+        INVOICE_NOTE = noteForDates();
         numberIsAuto = false;
         refreshClientSelect();
         syncVatRegistration();
@@ -587,13 +607,16 @@
     const invNum = trimmed("inv-num");
     const cn = isCreditNote();
     const stamp = cn ? "" : val("stamp");
+    const mixed = mixedVat();
+    const QX = mixed ? 105 : 122, PX = mixed ? 132 : 150; // room for the VAT column
     let y = MT;
 
     function drawTableHeader() {
       pdf.setFont("helvetica", "bold"); pdf.setFontSize(6.3); pdf.setTextColor(...LIGHT);
       pdf.text("DESCRIPTION", ML + 1, y + 3);
-      pdf.text("QTY", ML + 122, y + 3, { align: "right" });
-      pdf.text("UNIT PRICE", ML + 150, y + 3, { align: "right" });
+      pdf.text("QTY", ML + QX, y + 3, { align: "right" });
+      pdf.text("UNIT PRICE", ML + PX, y + 3, { align: "right" });
+      if (mixed) pdf.text("VAT", ML + 150, y + 3, { align: "right" });
       pdf.text("AMOUNT", RX - 1, y + 3, { align: "right" });
       pdf.setDrawColor(...RULE); pdf.setLineWidth(0.3);
       pdf.line(ML, y + 5.2, RX, y + 5.2);
@@ -670,8 +693,11 @@
         pdf.setFont("helvetica", l.bold ? "bold" : "normal");
         pdf.setFontSize(l.size || 8);
         pdf.setTextColor(...(l.color || GRAY));
-        pdf.text(pdfSafe(l.text), x, yy, align ? { align } : undefined);
-        yy += LH;
+        // Long names and addresses wrap in their own half of the page.
+        pdf.splitTextToSize(pdfSafe(l.text), CW / 2 - 6).forEach((part) => {
+          pdf.text(part, x, yy, align ? { align } : undefined);
+          yy += LH;
+        });
       });
       return yy;
     }
@@ -705,13 +731,14 @@
     pdf.setLineWidth(0.2);
     items.forEach((it) => {
       pdf.setFont("helvetica", "normal"); pdf.setFontSize(8.5);
-      const descLines = pdf.splitTextToSize(pdfSafe(String(it.desc).trim() || "-"), 100);
+      const descLines = pdf.splitTextToSize(pdfSafe(String(it.desc).trim() || "-"), mixed ? 88 : 100);
       ensureSpace(descLines.length * 4 + 4.5, true);
       pdf.setFont("helvetica", "normal"); pdf.setFontSize(8.5); pdf.setTextColor(...DARK);
       pdf.text(descLines, ML + 1, y);
-      pdf.text(String(it.qty), ML + 122, y, { align: "right" });
-      pdf.text(pdfSafe(money(it.price)), ML + 150, y, { align: "right" });
-      pdf.text(pdfSafe(money((Number(it.qty) || 0) * (Number(it.price) || 0))), RX - 1, y, { align: "right" });
+      pdf.text(String(it.qty), ML + QX, y, { align: "right" });
+      pdf.text(pdfSafe(money(it.price)), ML + PX, y, { align: "right" });
+      if (mixed) pdf.text(vatLabel(it), ML + 150, y, { align: "right" });
+      pdf.text(pdfSafe(money(lineAmount(it))), RX - 1, y, { align: "right" });
       y += descLines.length * 4 + 1.5;
       pdf.setDrawColor(...HAIR);
       pdf.line(ML, y, RX, y);
@@ -745,7 +772,12 @@
 
     // Payment details
     if (!cn && (trimmed("bank-name") || trimmed("bank-acct-num"))) {
-      const bankH = 25;
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(7.8);
+      const bankLines = [
+        ...pdf.splitTextToSize(pdfSafe(`Bank: ${trimmed("bank-name")}   |   Branch code: ${trimmed("bank-branch")}`), CW - 12),
+        ...pdf.splitTextToSize(pdfSafe(`Account name: ${trimmed("bank-acct-name")}   |   Account number: ${trimmed("bank-acct-num")}`), CW - 12),
+      ];
+      const bankH = 16 + bankLines.length * 4.5;
       ensureSpace(bankH + 4);
       pdf.setFillColor(249, 249, 248);
       pdf.roundedRect(ML, y, CW, bankH, 2, 2, "F");
@@ -754,10 +786,9 @@
       pdf.setFont("helvetica", "bold"); pdf.setFontSize(8.2); pdf.setTextColor(...DARK);
       pdf.text("Payment details", ML + 6, y + 7);
       pdf.setFont("helvetica", "normal"); pdf.setFontSize(7.8); pdf.setTextColor(...GRAY);
-      pdf.text(pdfSafe(`Bank: ${trimmed("bank-name")}   |   Branch code: ${trimmed("bank-branch")}`), ML + 6, y + 13);
-      pdf.text(pdfSafe(`Account name: ${trimmed("bank-acct-name")}   |   Account number: ${trimmed("bank-acct-num")}`), ML + 6, y + 17.5);
+      bankLines.forEach((l, i) => pdf.text(l, ML + 6, y + 13 + i * 4.5));
       pdf.setFont("helvetica", "bold"); pdf.setTextColor(...DARK);
-      pdf.text(pdfSafe(`Reference: ${trimmed("bank-ref")}`), ML + 6, y + 22);
+      pdf.text(pdfSafe(`Reference: ${trimmed("bank-ref")}`), ML + 6, y + 13 + bankLines.length * 4.5);
       y += bankH + 7;
     }
 
@@ -816,6 +847,7 @@
   root.addEventListener("input", (e) => {
     if (e.target.closest("#items-container")) return;
     if (e.target.id === "co-vatreg") syncVatRegistration();
+    if (e.target.id === "inv-date" || e.target.id === "inv-due") followDueDate();
     if (e.target.id === "doc-title" || e.target.id === "co-vatreg") followDocType();
     render();
   });
@@ -832,6 +864,7 @@
   g("inv-date").value = localISO(today);
   const due = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
   g("inv-due").value = localISO(due);
+  followDueDate();
 
   syncVatRegistration();
   renderItemInputs();

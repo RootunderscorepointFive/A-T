@@ -171,21 +171,46 @@
   width: 100%;
 }
 
-.it-items-head,
+/* One line: its description, then quantity, price and (for a VAT vendor) VAT. */
 .it-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px 110px 36px;
+  grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr) 36px;
   gap: 0.4rem;
-  align-items: center;
+  align-items: end;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(13, 31, 34, 0.08);
 }
 
-.it-items-head {
+.it-item .it-desc {
+  grid-column: 1 / -1;
+}
+
+.it-mini {
+  display: block;
   font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
-  margin-bottom: 0.4rem;
+}
+
+.it-mini .fc {
+  margin-top: 0.25rem;
+  width: 100%;
+}
+
+.it-novat .it-item {
+  grid-template-columns: 72px minmax(0, 1fr) 36px;
+}
+
+/* The hidden attribute wins over the display each of these is given. */
+.it-logo [hidden],
+.it-after[hidden] {
+  display: none;
+}
+
+.invoice-tool-page #it-form .fc::placeholder {
+  color: rgba(13, 31, 34, 0.45);
 }
 
 .it-items {
@@ -766,18 +791,14 @@ table.inv-lines td:nth-child(n + 2) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .it-items-head {
-    display: none;
-  }
-
+  /* Room for "Zero-rated" on a phone. */
   .it-item {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(13, 31, 34, 0.08);
+    grid-template-columns: 58px minmax(0, 0.8fr) minmax(0, 1.2fr) 32px;
   }
 
-  .it-item .it-desc {
-    grid-column: 1 / -1;
+  .it-item .it-mini .fc {
+    padding-left: 0.6rem;
+    padding-right: 0.4rem;
   }
 
   .it-paper {
