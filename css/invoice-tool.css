@@ -791,14 +791,14 @@ table.inv-lines td:nth-child(n + 2) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Room for "Zero-rated" on a phone. */
+  /* On a phone VAT has its own row, so the price has room. */
   .it-item {
-    grid-template-columns: 58px minmax(0, 0.8fr) minmax(0, 1.2fr) 32px;
+    grid-template-columns: 72px minmax(0, 1fr) 36px;
   }
 
-  .it-item .it-mini .fc {
-    padding-left: 0.6rem;
-    padding-right: 0.4rem;
+  .it-item .it-vat-only {
+    grid-column: 1 / -1;
+    order: 1;
   }
 
   .it-paper {
