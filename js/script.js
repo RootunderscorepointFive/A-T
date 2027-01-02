@@ -363,6 +363,45 @@
     document.getElementById("assessment-reporting-field"),
     document.getElementById("assessment-systems-field")
   ];
+  const lfAreas = Array.from(document.querySelectorAll(".lf-area"));
+  const lfIntro = document.getElementById("lf-next-intro");
+  const lfIntroDefault = lfIntro ? lfIntro.textContent : "";
+
+  // A low score needs people before software, so A&T's packages come first.
+  const lfSection = document.getElementById("ledgrflow-next");
+  const atSection = document.getElementById("at-packages");
+  const lfAction = document.getElementById("next-ledgrflow");
+  const atAction = document.getElementById("next-at");
+  const noneButton = document.getElementById("assessment-none");
+
+  function putRightHelpFirst(atFirst) {
+    if (!lfSection || !atSection || !lfAction || !atAction) {
+      return;
+    }
+    const first = atFirst ? atSection : lfSection;
+    const second = atFirst ? lfSection : atSection;
+    if (first.nextElementSibling !== second) {
+      second.parentNode.insertBefore(first, second);
+    }
+    atSection.querySelector(".tag").textContent = atFirst ? "Your next step" : "Rather have A&T do it?";
+    lfSection.querySelector(".tag").textContent = atFirst ? "Rather do it yourself?" : "Your next step";
+    const lead = atFirst ? atAction : lfAction;
+    const follow = atFirst ? lfAction : atAction;
+    lead.className = "score-primary-action";
+    follow.className = "score-secondary-action";
+    if (lead.nextElementSibling !== follow) {
+      follow.parentNode.insertBefore(lead, follow);
+    }
+  }
+
+  function joinAreas(list) {
+    const lower = list.map(function (area) { return area.toLowerCase(); });
+    if (lower.length === 1) {
+      return lower[0];
+    }
+    return lower.slice(0, -1).join(", ") + " and " + lower[lower.length - 1];
+  }
+
   const shortLabels = [
     "Transactions recorded monthly",
     "Bank and credit accounts reconciled",
@@ -382,8 +421,11 @@
     "Data export and backup available"
   ];
 
+  // "None of these yet" was pressed: a score of 0 is then a result, not a blank form.
+  let noneYet = false;
+
   function getResult(score, checked) {
-    if (checked === 0) {
+    if (checked === 0 && !noneYet) {
       return {
         label: "Start the assessment",
         summary: "Select every statement that is consistently true in your business."
@@ -433,6 +475,13 @@
 
   function updateAssessment() {
     const checked = checkboxes.filter(function (box) { return box.checked; }).length;
+    if (checked > 0) {
+      noneYet = false;
+    }
+    const started = checked > 0 || noneYet;
+    if (noneButton) {
+      noneButton.setAttribute("aria-pressed", String(noneYet));
+    }
     const score = Math.round((checked / checkboxes.length) * 100);
     const result = getResult(score, checked);
     const priorities = groups.filter(function (group) {
@@ -453,10 +502,26 @@
       item.textContent = area;
       priorityList.appendChild(item);
     });
-    priorityWrap.hidden = checked === 0 || priorities.length === 0;
+    priorityWrap.hidden = !started || priorities.length === 0;
+    putRightHelpFirst(started && score < 40);
+
+    lfAreas.forEach(function (card) {
+      card.classList.toggle("is-priority", started && priorities.indexOf(card.getAttribute("data-area")) !== -1);
+    });
+    if (lfIntro) {
+      if (!started) {
+        lfIntro.textContent = lfIntroDefault;
+      } else if (priorities.length === 0) {
+        lfIntro.textContent = "Your foundation is in good shape. LedgrFlow keeps it that way, with your books, VAT and reports in one place.";
+      } else {
+        lfIntro.textContent = "Your result points to " + joinAreas(priorities) +
+          ". LedgrFlow, the accounting software A&T built for South African businesses, covers " +
+          (priorities.length === 1 ? "it" : "each of them") + ".";
+      }
+    }
 
     if (resultField) {
-      const level = checked === 0 ? "Not started" : result.label;
+      const level = !started ? "Not started" : result.label;
       resultField.value = score + "/100 | " + level + " | " + checked + " of " +
         checkboxes.length + " practices confirmed";
       priorityField.value = priorities.length ? priorities.join(", ") : "None";
@@ -470,8 +535,20 @@
     box.addEventListener("change", updateAssessment);
   });
 
+  if (noneButton) {
+    noneButton.addEventListener("click", function () {
+      checkboxes.forEach(function (box) {
+        box.checked = false;
+      });
+      noneYet = true;
+      updateAssessment();
+      scoreLabel.scrollIntoView({ block: "center" });
+    });
+  }
+
   if (reset) {
     reset.addEventListener("click", function () {
+      noneYet = false;
       checkboxes.forEach(function (box) {
         box.checked = false;
       });

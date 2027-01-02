@@ -36,8 +36,10 @@
 <ul id="priority-list"></ul>
 </div>
 <div class="assessment-result-actions">
-<button type="button" class="score-primary-action" id="assessment-print">Print or save PDF</button>
+<a href="#ledgrflow-next" class="score-primary-action" id="next-ledgrflow">Fix these gaps in LedgrFlow</a>
+<a href="#at-packages" class="score-secondary-action" id="next-at">Let A&amp;T do it for you</a>
 <a href="#send-results" class="score-secondary-action">Send result to A&amp;T</a>
+<button type="button" class="score-secondary-action" id="assessment-print">Print or save PDF</button>
 </div>
 <button type="button" class="score-reset" id="score-reset">Reset assessment</button>
 </aside>
@@ -66,7 +68,69 @@
 <label class="check-item"><input type="checkbox"><span class="check-box" aria-hidden="true"></span><span>Accounting responsibilities are clearly assigned.</span></label>
 <label class="check-item"><input type="checkbox"><span class="check-box" aria-hidden="true"></span><span>Data can be exported and backed up when needed.</span></label>
 </fieldset>
+<button type="button" class="assessment-none" id="assessment-none" aria-pressed="false">None of these are true yet</button>
 </div>
+</div>
+<div class="section-wrap assessment-ledgrflow" id="ledgrflow-next">
+<div class="assessment-ledgrflow-head">
+<div class="tag">Your next step</div>
+<h2 class="h2-light">Close the gaps in <em>LedgrFlow</em>.</h2>
+<p id="lf-next-intro">LedgrFlow is the accounting software A&amp;T built for South African businesses and bookkeepers. Each area of this assessment has a place in it.</p>
+</div>
+<div class="lf-area-grid">
+<div class="lf-area" data-area="Monthly bookkeeping"><div class="lf-area-top"><h3>Monthly bookkeeping</h3><span class="lf-area-flag">Your priority</span></div><p>Import your bank statements and reconcile each account to the statement&rsquo;s date and balance. Invoices, bills and ageing show what customers owe you and what you owe.</p></div>
+<div class="lf-area" data-area="Tax and payroll"><div class="lf-area-top"><h3>Tax and payroll</h3><span class="lf-area-flag">Your priority</span></div><p>VAT at the rate on each document&rsquo;s own date, a VAT201 by transaction, and upcoming SARS dates on your dashboard. On Pro, prepare tax computations, and add payroll with EMP201 and IRP5s for R25 per employee paid a month.</p></div>
+<div class="lf-area" data-area="Reporting and decisions"><div class="lf-area-top"><h3>Reporting and decisions</h3><span class="lf-area-flag">Your priority</span></div><p>Income statement, balance sheet and cash flow whenever you need them, and the next 30 days of cash on your dashboard. Budgets against actuals are an add-on on Pro.</p></div>
+<div class="lf-area" data-area="Systems and controls"><div class="lf-area-top"><h3>Systems and controls</h3><span class="lf-area-flag">Your priority</span></div><p>A history of every change that nobody can edit, and exports to Excel and PDF. On Pro, add multiple users with their own roles and keep files with each record.</p></div>
+</div>
+<div class="lf-plans">
+<div class="lf-plan">
+<div class="lf-plan-name">Free</div>
+<div class="lf-plan-price"><strong>R0</strong><span>/ month</span></div>
+<p class="lf-plan-note">Free forever, for your first company.</p>
+<ul><li>One company, one user</li><li>10 invoices and 10 quotes a month</li><li>50 bank lines a month</li><li>Bills, VAT returns and financial statements</li><li>No card required</li></ul>
+<a href="https://app.ledgrflow.co.za/signup" class="btn-ledgrflow lf-plan-btn">Start free</a>
+</div>
+<div class="lf-plan lf-plan-pro">
+<div class="lf-plan-name">Pro</div>
+<div class="lf-plan-price"><strong>R199</strong><span>/ month</span></div>
+<p class="lf-plan-note">or R1&nbsp;990 / year, per company.</p>
+<ul><li>Everything in Free, with no monthly limits</li><li>As many users as you need, each with a role</li><li>Company income tax and stock</li><li>Slips and invoices kept with their entries</li><li>Health check on your books</li></ul>
+<a href="https://app.ledgrflow.co.za/signup" class="btn-ledgrflow lf-plan-btn">Go Pro</a>
+</div>
+</div>
+<p class="lf-plans-foot">Your first company is free. Each company after that is on Pro, billed separately, with no account-level fee. Move a company to Pro from Settings whenever you&rsquo;re ready.</p>
+</div>
+<div class="section-wrap assessment-packages" id="at-packages">
+<div class="assessment-ledgrflow-head">
+<div class="tag">Rather have A&amp;T do it?</div>
+<h2 class="h2-light">Financial support that grows with your business.</h2>
+<p>Choose the level of support that fits your business. Monthly bookkeeping as standard, with your books on LedgrFlow in every package. VAT returns and payroll are included from Professional, and other SARS submissions are available as an add-on.</p>
+</div>
+<div class="pkg-grid">
+<div class="pkg-card">
+<div class="pkg-name">Essentials</div>
+<div class="pkg-price"><span>From</span> <strong>R1&nbsp;500</strong> <span>per month</span></div>
+<h3>Reliable monthly control</h3>
+<p>For businesses that need consistent records and compliance support.</p>
+<ul><li>Monthly bookkeeping</li><li>Books on LedgrFlow cloud accounting</li><li>CIPC annual returns</li><li>VAT returns and payroll as an add-on</li><li>Annual financial statements as an add-on</li></ul>
+</div>
+<div class="pkg-card pkg-popular">
+<div class="pkg-name">Professional <span class="pkg-flag">Most popular</span></div>
+<div class="pkg-price"><span>From</span> <strong>R3&nbsp;000</strong> <span>per month</span></div>
+<h3>Closer performance support</h3>
+<p>For growing businesses that need clearer information throughout the year.</p>
+<ul><li>Everything in Essentials</li><li>VAT returns and payroll included</li><li>Annual financial statements included</li><li>Management accounts every 2 months</li><li>Performance review</li><li>Decision-ready reporting</li></ul>
+</div>
+<div class="pkg-card">
+<div class="pkg-name">Enterprise</div>
+<div class="pkg-price"><span>From</span> <strong>R4&nbsp;500</strong> <span>per month</span></div>
+<h3>Proactive financial guidance</h3>
+<p>For established or fast-growing businesses that need more active financial leadership.</p>
+<ul><li>Everything in Professional</li><li>Upgraded to monthly management accounts</li><li>Cash flow forecasting</li><li>Annual budget and tracking</li><li>Quarterly strategy session</li></ul>
+</div>
+</div>
+<div class="pkg-foot"><p>Every package is tailored. We confirm the scope after your review.</p><div class="pkg-actions"><a href="finance-review.html" class="btn-teal">Book a complimentary Finance Review</a><a href="#send-results" class="pkg-link">Or send us your result</a></div></div>
 </div>
 <div class="section-wrap assessment-contact" id="send-results">
 <div class="assessment-contact-copy">
@@ -104,11 +168,12 @@
 <div class="success-ring"><svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
 <h3>Assessment received</h3>
 <p>Thank you. A member of the A&amp;T team will review the result and get back to you.</p>
+<p class="assessment-success-lf">In the meantime, you can <a href="https://app.ledgrflow.co.za/signup">set up LedgrFlow free</a>.</p>
 </div>
 </div>
 </div>
 </section>
-<section class="inner-cta"><div class="section-wrap inner-cta-row"><div><div class="tag tag-on-dark">Your next step</div><h2>Turn the result into a practical plan.</h2></div><a href="finance-review.html" class="btn-teal">Book a Finance Review</a></div></section>
+<section class="inner-cta"><div class="section-wrap inner-cta-row"><div><div class="tag tag-on-dark">Your next step</div><h2>Turn the result into a practical plan.</h2></div><div class="inner-cta-actions"><a href="https://app.ledgrflow.co.za/signup" class="btn-teal">Start LedgrFlow free</a><a href="finance-review.html" class="btn-outline">Book a Finance Review <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a></div></div></section>
 </main>
 <footer><div class="section-wrap"><div class="newsletter-signup">
             <div class="newsletter-copy">

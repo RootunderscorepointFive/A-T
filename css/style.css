@@ -1613,6 +1613,8 @@ footer .section-wrap > .newsletter-signup:first-child {
   font-family: var(--sans);
   white-space: nowrap;
   padding: 0.8rem 1.4rem;
+  flex-shrink: 0;
+  justify-content: center;
 }
 
 .newsletter-btn:disabled {
@@ -2740,6 +2742,7 @@ footer .section-wrap > .newsletter-signup:first-child {
 .score-primary-action,
 .score-secondary-action {
   display: inline-flex;
+  text-decoration: none;
   justify-content: center;
   align-items: center;
   min-height: 42px;
@@ -2759,6 +2762,7 @@ footer .section-wrap > .newsletter-signup:first-child {
 
 .score-secondary-action {
   border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
   color: var(--white);
 }
 
@@ -2766,6 +2770,28 @@ footer .section-wrap > .newsletter-signup:first-child {
 .score-primary-action:focus-visible {
   background: var(--teal-light);
   border-color: var(--teal-light);
+}
+
+/* "None of these yet": a result for a business that can't tick anything. */
+.assessment-none {
+  justify-self: start;
+  align-self: start;
+  border: 1px solid rgba(13, 31, 34, 0.3);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 42px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+.assessment-none:hover,
+.assessment-none:focus-visible,
+.assessment-none[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: rgba(0, 151, 167, 0.08);
 }
 
 .score-secondary-action:hover,
@@ -3146,11 +3172,366 @@ footer .section-wrap > .newsletter-signup:first-child {
   }
 }
 
+/* Assessment ending: LedgrFlow next step */
+.assessment-ledgrflow {
+  border-top: 1px solid rgba(13, 31, 34, 0.12);
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.assessment-ledgrflow-head {
+  max-width: 760px;
+  margin-bottom: 2.25rem;
+}
+
+.assessment-ledgrflow-head h2 {
+  margin: 1rem 0;
+}
+
+.assessment-ledgrflow-head h2 em {
+  color: #0f6e56;
+  font-style: normal;
+}
+
+.assessment-ledgrflow-head p {
+  color: var(--body-text);
+  line-height: 1.7;
+}
+
+.lf-area-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.lf-area {
+  border: 1px solid rgba(13, 31, 34, 0.12);
+  border-top: 3px solid rgba(13, 31, 34, 0.12);
+  background: #fff;
+  padding: 1.4rem;
+  transition: border-color 0.3s;
+}
+
+.lf-area-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.lf-area h3 {
+  color: var(--ink);
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.lf-area p {
+  color: var(--body-text);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.lf-area-flag {
+  display: none;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0f6e56;
+  background: rgba(15, 110, 86, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 2px;
+}
+
+.lf-area.is-priority {
+  border-top-color: #0f6e56;
+}
+
+.lf-area.is-priority .lf-area-flag {
+  display: inline-block;
+}
+
+.lf-plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #0f6e56;
+  color: #f5f2ec;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lf-plan {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.lf-plan + .lf-plan {
+  border-left: 1px solid rgba(245, 242, 236, 0.18);
+}
+
+.lf-plan-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.75);
+  margin-bottom: 0.9rem;
+}
+
+.lf-plan-price strong {
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.lf-plan-price span {
+  font-size: 0.82rem;
+  color: rgba(245, 242, 236, 0.75);
+  margin-left: 0.35rem;
+}
+
+.lf-plan-note {
+  font-size: 0.82rem;
+  color: rgba(245, 242, 236, 0.75);
+  margin: 0.7rem 0 1.4rem;
+  line-height: 1.5;
+}
+
+.lf-plan ul {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.lf-plan li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.lf-plan li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5f2ec;
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+}
+
+.lf-plan-btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.lf-plans-foot {
+  color: var(--body-text);
+  font-size: 0.82rem;
+  margin-top: 1rem;
+}
+
+.assessment-success-lf {
+  margin-top: 0.8rem;
+}
+
+.assessment-success-lf a {
+  color: #0f6e56;
+  font-weight: 600;
+}
+
+.inner-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .lf-area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lf-area-grid,
+  .lf-plans {
+    grid-template-columns: 1fr;
+  }
+
+  .lf-plan + .lf-plan {
+    border-left: 0;
+    border-top: 1px solid rgba(245, 242, 236, 0.18);
+  }
+
+  .inner-cta-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Assessment ending: A&T packages */
+.assessment-packages {
+  border-top: 1px solid rgba(13, 31, 34, 0.12);
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pkg-card {
+  background: #fff;
+  border: 1px solid rgba(13, 31, 34, 0.12);
+  border-top: 3px solid var(--teal);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.pkg-popular {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+  border-top-color: var(--teal-light);
+}
+
+.pkg-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1rem;
+}
+
+.pkg-popular .pkg-name {
+  color: var(--teal-light);
+}
+
+.pkg-flag {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  background: var(--teal);
+  color: var(--ink);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+.pkg-price strong {
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.pkg-popular .pkg-price strong {
+  color: var(--white);
+}
+
+.pkg-price span {
+  font-size: 0.82rem;
+  color: var(--body-text);
+}
+
+.pkg-popular .pkg-price span,
+.pkg-card.pkg-popular p {
+  color: var(--white-80);
+}
+
+.pkg-card h3 {
+  font-size: 1.05rem;
+  margin: 1rem 0 0.5rem;
+  color: var(--ink);
+}
+
+.pkg-popular h3 {
+  color: var(--white);
+}
+
+.pkg-card p {
+  color: var(--body-text);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.pkg-card ul {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.pkg-card li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.pkg-card li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+}
+
+.pkg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.pkg-foot p {
+  color: var(--body-text);
+  font-size: 0.86rem;
+}
+
+.pkg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.pkg-link {
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--teal);
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .pkg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
   nav,
   .mob-menu,
   .inner-hero,
   .assessment-contact,
+  .assessment-ledgrflow,
+  .assessment-packages,
   .inner-cta,
   footer,
   .assessment-result-actions,
