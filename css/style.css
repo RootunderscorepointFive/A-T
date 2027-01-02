@@ -1613,6 +1613,8 @@ footer .section-wrap > .newsletter-signup:first-child {
   font-family: var(--sans);
   white-space: nowrap;
   padding: 0.8rem 1.4rem;
+  flex-shrink: 0;
+  justify-content: center;
 }
 
 .newsletter-btn:disabled {
