@@ -802,8 +802,12 @@ table.inv-lines td:nth-child(n + 2) {
 
   .it-row,
   .it-plans {
-    row-gap: 0;
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Each field already has its own space below it. */
+  .it-row {
+    row-gap: 0;
   }
 
   /* On a phone VAT has its own row, so the price has room. */
