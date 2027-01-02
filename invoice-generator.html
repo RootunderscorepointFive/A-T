@@ -45,12 +45,17 @@
 <div class="fg"><label for="co-vatreg">Registered for VAT?</label><select id="co-vatreg" class="fc"><option value="yes" selected>Yes, I'm a VAT vendor</option><option value="no">No</option></select></div>
 </div>
 <div class="fg it-vat-only"><label for="co-vat">VAT number</label><input id="co-vat" class="fc" type="text" inputmode="numeric" placeholder="4123456789"></div>
-<div class="fg"><label for="co-addr">Address</label><textarea id="co-addr" class="fc" rows="3" placeholder="Street, suburb&#10;City, postal code"></textarea></div>
+<div class="fg"><label for="co-street">Street</label><input id="co-street" class="fc" type="text" placeholder="12 Main Road" autocomplete="address-line1"></div>
+<div class="fg"><label for="co-suburb">Suburb</label><input id="co-suburb" class="fc" type="text" placeholder="Rosebank" autocomplete="address-line2"></div>
+<div class="it-row">
+<div class="fg"><label for="co-city">City</label><input id="co-city" class="fc" type="text" placeholder="Johannesburg" autocomplete="address-level2"></div>
+<div class="fg"><label for="co-post">Postal code</label><input id="co-post" class="fc" type="text" inputmode="numeric" placeholder="2196" autocomplete="postal-code"></div>
+</div>
 <div class="it-row">
 <div class="fg"><label for="co-email">Email</label><input id="co-email" class="fc" type="email" placeholder="accounts@yourbusiness.co.za" autocomplete="email"></div>
 <div class="fg"><label for="co-phone">Phone</label><input id="co-phone" class="fc" type="tel" placeholder="+27 ..." autocomplete="tel"></div>
 </div>
-<div class="fg"><label for="accent-picker">Brand colour</label><div class="it-colour"><input type="color" id="accent-picker" value="#18293d" aria-label="Pick a brand colour"><input id="accent-hex" class="fc" type="text" value="#18293D" maxlength="7" aria-label="Brand colour as a hex code"></div></div>
+<div class="fg"><label for="accent-picker">Brand colour</label><div class="it-colour"><input type="color" id="accent-picker" value="#000000" aria-label="Pick a brand colour"><input id="accent-hex" class="fc" type="text" value="#000000" maxlength="7" aria-label="Brand colour as a hex code"></div></div>
 </fieldset>
 
 <fieldset class="it-group">
@@ -72,7 +77,12 @@
 <legend>Customer</legend>
 <div class="fg"><label for="client-select">Customers on this invoice session</label><div class="it-client-row"><select id="client-select" class="fc"><option value="">Pick a customer</option></select><button type="button" class="it-small-btn" id="client-save">Add</button><button type="button" class="it-small-btn" id="client-remove">Remove</button></div></div>
 <div class="fg"><label for="cl-name">Customer name</label><input id="cl-name" class="fc" type="text" placeholder="Customer (Pty) Ltd"></div>
-<div class="fg"><label for="cl-addr">Address</label><textarea id="cl-addr" class="fc" rows="3" placeholder="Street, suburb&#10;City, postal code"></textarea></div>
+<div class="fg"><label for="cl-street">Street</label><input id="cl-street" class="fc" type="text" placeholder="12 Main Road" autocomplete="off"></div>
+<div class="fg"><label for="cl-suburb">Suburb</label><input id="cl-suburb" class="fc" type="text" placeholder="Rosebank" autocomplete="off"></div>
+<div class="it-row">
+<div class="fg"><label for="cl-city">City</label><input id="cl-city" class="fc" type="text" placeholder="Johannesburg" autocomplete="off"></div>
+<div class="fg"><label for="cl-post">Postal code</label><input id="cl-post" class="fc" type="text" inputmode="numeric" placeholder="2196" autocomplete="off"></div>
+</div>
 <div class="it-row">
 <div class="fg it-vat-only"><label for="cl-vat">Customer VAT number</label><input id="cl-vat" class="fc" type="text" inputmode="numeric" placeholder="If they're a VAT vendor"></div>
 <div class="fg"><label for="cl-email">Customer email</label><input id="cl-email" class="fc" type="email" placeholder="Optional"></div>

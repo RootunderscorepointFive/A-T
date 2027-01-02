@@ -25,14 +25,22 @@
 
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-  const FIELD_IDS = ["co-name", "co-reg", "co-vatreg", "co-vat", "co-addr", "co-email", "co-phone", "doc-title", "stamp", "inv-num", "orig-inv", "cn-reason", "inv-date", "inv-due", "cl-name", "cl-addr", "cl-vat", "cl-email", "price-mode", "vat-pct", "disc-val", "disc-type", "amt-paid", "bank-name", "bank-branch", "bank-acct-name", "bank-acct-num", "bank-ref", "inv-notes"];
+  const FIELD_IDS = ["co-name", "co-reg", "co-vatreg", "co-vat", "co-street", "co-suburb", "co-city", "co-post", "co-email", "co-phone", "doc-title", "stamp", "inv-num", "orig-inv", "cn-reason", "inv-date", "inv-due", "cl-name", "cl-street", "cl-suburb", "cl-city", "cl-post", "cl-vat", "cl-email", "price-mode", "vat-pct", "disc-val", "disc-type", "amt-paid", "bank-name", "bank-branch", "bank-acct-name", "bank-acct-num", "bank-ref", "inv-notes"];
+
+  // An address is typed in parts and printed as lines: street, suburb, then city and code.
+  const ADDRESS_PARTS = ["street", "suburb", "city", "post"];
+  const addressLines = (who) => {
+    const [street, suburb, city, post] = ADDRESS_PARTS.map((p) => trimmed(`${who}-${p}`));
+    return [street, suburb, [city, post].filter(Boolean).join(", ")].filter(Boolean);
+  };
+  const hasAddress = (who) => !!(trimmed(`${who}-street`) && trimmed(`${who}-city`));
 
   // How a line is taxed: at the standard rate, zero-rated or exempt.
   const VAT_KINDS = { std: "Standard", zero: "Zero-rated", exempt: "Exempt" };
   const newItem = () => ({ desc: "", qty: 1, price: 0, vat: "std" });
   let items = [newItem()];
   let logoData = null;
-  let accent = "#18293D";
+  let accent = "#000000";
   let clients = [];
   let lastInvNum = g("inv-num").value;
 
@@ -190,8 +198,8 @@
       const cnVat = trimmed("co-vat");
       cn.push([true, "Shows the words Credit Note"]);
       cn.push([/^4\d{9}$/.test(cnVat), cnVat ? "Your VAT number" : "Add your VAT number"]);
-      cn.push([!!(trimmed("co-name") && trimmed("co-addr")), "Your business name and address"]);
-      cn.push([!!(trimmed("cl-name") && trimmed("cl-addr")), "Your customer's name and address"]);
+      cn.push([!!(trimmed("co-name") && hasAddress("co")), "Your business name and address"]);
+      cn.push([!!(trimmed("cl-name") && hasAddress("cl")), "Your customer's name and address"]);
       cn.push([!!trimmed("cl-vat"), "Your customer's VAT number, if they're a VAT vendor"]);
       cn.push([!!val("inv-date"), "The date it was issued"]);
       cn.push([!!trimmed("orig-inv"), "The original invoice number, so the sale it corrects can be found"]);
@@ -209,14 +217,14 @@
     const vatOk = /^4\d{9}$/.test(vatNo);
     checks.push([true, "Shows the words Tax Invoice"]);
     checks.push([vatOk, !vatNo ? "Add your VAT number" : vatOk ? "Your VAT number" : "Your VAT number looks unusual: SA VAT numbers are 10 digits starting with 4"]);
-    checks.push([!!(trimmed("co-name") && trimmed("co-addr")), "Your business name and address"]);
+    checks.push([!!(trimmed("co-name") && hasAddress("co")), "Your business name and address"]);
     checks.push([!!trimmed("inv-num"), "An invoice number"]);
     checks.push([!!val("inv-date"), "The date it was issued"]);
     const itemsOk = items.length > 0 && items.every((it) => String(it.desc).trim() && it.qty > 0);
     checks.push([itemsOk, "A description and quantity on every line"]);
     checks.push([t.charged, t.charged ? "The VAT charged" : "No VAT is charged: only right if every line is zero-rated or exempt"]);
     if (t.total > 5000) {
-      checks.push([!!(trimmed("cl-name") && trimmed("cl-addr")), "Your customer's name and address (needed over R5 000)"]);
+      checks.push([!!(trimmed("cl-name") && hasAddress("cl")), "Your customer's name and address (needed over R5 000)"]);
       checks.push([!!trimmed("cl-vat"), "Your customer's VAT number (needed over R5 000 if they're a VAT vendor)"]);
     }
     list.innerHTML = checks.map(([ok, text]) => `<div class="inv-check ${ok ? "ok" : "warn"}">${esc(text)}</div>`).join("");
@@ -258,11 +266,11 @@
     const fromLines = [];
     if (trimmed("co-reg")) fromLines.push(`Reg: ${esc(trimmed("co-reg"))}`);
     if (t.vat) fromLines.push(`VAT: ${placeholder(trimmed("co-vat"), "Your VAT number")}`);
-    fromLines.push(trimmed("co-addr") ? multiline(trimmed("co-addr")) : `<span class="inv-muted">Your address</span>`);
+    fromLines.push(addressLines("co").length ? multiline(addressLines("co").join("\n")) : `<span class="inv-muted">Your address</span>`);
     const contact = [trimmed("co-email"), trimmed("co-phone")].filter(Boolean).map(esc).join(" &nbsp;|&nbsp; ");
     if (contact) fromLines.push(contact);
 
-    const toLines = [trimmed("cl-addr") ? multiline(trimmed("cl-addr")) : `<span class="inv-muted">Customer address</span>`];
+    const toLines = [addressLines("cl").length ? multiline(addressLines("cl").join("\n")) : `<span class="inv-muted">Customer address</span>`];
     if (t.vat && trimmed("cl-vat")) toLines.push(`VAT: ${esc(trimmed("cl-vat"))}`);
     if (trimmed("cl-email")) toLines.push(esc(trimmed("cl-email")));
 
@@ -420,7 +428,7 @@
       g("cl-name").focus();
       return;
     }
-    const client = { name, addr: val("cl-addr"), vat: val("cl-vat"), email: val("cl-email") };
+    const client = { name, ...Object.fromEntries(ADDRESS_PARTS.map((p) => [p, val(`cl-${p}`)])), vat: val("cl-vat"), email: val("cl-email") };
     const at = clients.findIndex((c) => c.name === name);
     if (at >= 0) clients[at] = client;
     else clients.push(client);
@@ -432,7 +440,7 @@
     const c = clients[e.target.value];
     if (!c) return;
     g("cl-name").value = c.name;
-    g("cl-addr").value = c.addr;
+    ADDRESS_PARTS.forEach((p) => (g(`cl-${p}`).value = c[p]));
     g("cl-vat").value = c.vat;
     g("cl-email").value = c.email;
     render();
@@ -507,7 +515,7 @@
           items = state.items.map((it) => ({ desc: String(it.desc || ""), qty: Number(it.qty) || 0, price: Number(it.price) || 0, vat: VAT_KINDS[it.vat] ? it.vat : "std" }));
         }
         if (Array.isArray(state.clients)) {
-          clients = state.clients.filter((c) => c && c.name).map((c) => ({ name: String(c.name), addr: String(c.addr || ""), vat: String(c.vat || ""), email: String(c.email || "") }));
+          clients = state.clients.filter((c) => c && c.name).map((c) => ({ name: String(c.name), ...Object.fromEntries(ADDRESS_PARTS.map((p) => [p, String(c[p] || "")])), vat: String(c.vat || ""), email: String(c.email || "") }));
         }
         if (typeof state.accent === "string" && /^#[0-9A-Fa-f]{6}$/.test(state.accent)) {
           accent = state.accent;
@@ -677,13 +685,13 @@
     if (logo && trimmed("co-name")) leftLines.push({ text: trimmed("co-name"), bold: true, size: 9.5, color: DARK });
     if (trimmed("co-reg")) leftLines.push({ text: `Reg: ${trimmed("co-reg")}` });
     if (t.vat && trimmed("co-vat")) leftLines.push({ text: `VAT: ${trimmed("co-vat")}` });
-    trimmed("co-addr").split("\n").filter((l) => l.trim()).forEach((l) => leftLines.push({ text: l }));
+    addressLines("co").forEach((l) => leftLines.push({ text: l }));
     const contact = [trimmed("co-email"), trimmed("co-phone")].filter(Boolean).join("  |  ");
     if (contact) leftLines.push({ text: contact });
 
     const rightLines = [{ text: cn ? "CREDITED TO" : "BILLED TO", size: 6.5, color: LIGHT, bold: true }];
     rightLines.push({ text: trimmed("cl-name"), bold: true, size: 9.5, color: DARK });
-    trimmed("cl-addr").split("\n").filter((l) => l.trim()).forEach((l) => rightLines.push({ text: l }));
+    addressLines("cl").forEach((l) => rightLines.push({ text: l }));
     if (t.vat && trimmed("cl-vat")) rightLines.push({ text: `VAT: ${trimmed("cl-vat")}` });
     if (trimmed("cl-email")) rightLines.push({ text: trimmed("cl-email") });
 

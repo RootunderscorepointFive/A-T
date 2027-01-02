@@ -387,7 +387,7 @@
 /* ---------- The invoice itself (same look as LedgrFlow's) ---------- */
 
 .it-paper {
-  --inv-accent: #18293d;
+  --inv-accent: #000000;
   position: relative;
   min-width: 520px;
   background: #fff;
@@ -802,6 +802,7 @@ table.inv-lines td:nth-child(n + 2) {
 
   .it-row,
   .it-plans {
+    row-gap: 0;
     grid-template-columns: minmax(0, 1fr);
   }
 
