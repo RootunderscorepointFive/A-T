@@ -52,8 +52,22 @@
   line-height: 1.5;
 }
 
+/* The site's own arrow is pale, for dark forms; this form is white. */
 .it-form select.fc {
-  background-image: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='rgba(24,41,61,0.6)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+/* Beside two buttons, a phone leaves it little room. */
+@media (max-width: 480px) {
+  .it-form #client-select {
+    padding-left: 0.7rem;
+    padding-right: 1.7rem;
+    background-position: right 0.5rem center;
+  }
 }
 
 .it-row {
