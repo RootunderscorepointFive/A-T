@@ -2163,6 +2163,10 @@ footer .section-wrap > .newsletter-signup:first-child {
   padding: 7rem 0;
 }
 
+.resource-section.resource-alt {
+  background: #f5f0ea;
+}
+
 .resource-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
